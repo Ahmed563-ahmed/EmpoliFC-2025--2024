@@ -1,0 +1,5293 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Empoli FC - النظام التدريبي المتكامل</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <!-- إضافة Chart.js -->
+    
+    <style>
+        /* الأساسيات والمتغيرات المتقدمة */
+        :root {
+            --primary: #0033a0;
+            --primary-dark: #001b4d;
+            --primary-light: #0066cc;
+            --secondary: #ffcc00;
+            --secondary-dark: #e6b800;
+            --accent: #00cc66;
+            --accent-dark: #00aa55;
+            --light: #f8f9fa;
+            --dark: #212529;
+            --gray: #6c757d;
+            --gray-light: #e9ecef;
+            --gradient-primary: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            --gradient-secondary: linear-gradient(135deg, var(--secondary) 0%, var(--secondary-dark) 100%);
+            --gradient-dark: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 100%);
+            --gradient-light: linear-gradient(135deg, #ffffff 0%, #f5f7fa 100%);
+            --gradient-success: linear-gradient(135deg, var(--accent) 0%, var(--accent-dark) 100%);
+            --shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            --shadow-lg: 0 10px 30px rgba(0, 0, 0, 0.15);
+            --shadow-xl: 0 20px 50px rgba(0, 0, 0, 0.2);
+            --transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            --transition-slow: all 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            --border-radius: 12px;
+            --border-radius-lg: 20px;
+            --border-radius-xl: 30px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background: var(--gradient-light);
+            color: var(--dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* التمرير المخصص المتقدم */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--gray-light);
+            border-radius: 10px;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--gradient-primary);
+            border-radius: 10px;
+            border: 2px solid var(--gray-light);
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--primary-dark);
+        }
+
+        /* تأثيرات النص المتقدمة */
+        .text-gradient {
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .text-shadow {
+            text-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        /* تأثيرات الخلفية المتقدمة */
+        .bg-blur {
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+        }
+
+        .bg-glass {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        /* الرسوم المتحركة المتقدمة */
+        @keyframes float {
+            0% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-15px) rotate(2deg); }
+            100% { transform: translateY(0px) rotate(0deg); }
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        @keyframes glow {
+            0% { box-shadow: 0 0 5px rgba(0, 51, 160, 0.5); }
+            50% { box-shadow: 0 0 20px rgba(0, 51, 160, 0.8); }
+            100% { box-shadow: 0 0 5px rgba(0, 51, 160, 0.5); }
+        }
+
+        @keyframes slideInFromLeft {
+            0% { transform: translateX(-50px); opacity: 0; }
+            100% { transform: translateX(0); opacity: 1; }
+        }
+
+        @keyframes slideInFromRight {
+            0% { transform: translateX(50px); opacity: 0; }
+            100% { transform: translateX(0); opacity: 1; }
+        }
+
+        @keyframes fadeInUp {
+            0% { transform: translateY(30px); opacity: 0; }
+            100% { transform: translateY(0); opacity: 1; }
+        }
+
+        @keyframes rotate {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        @keyframes progress {
+            0% { width: 0%; }
+            100% { width: 100%; }
+        }
+
+        @keyframes confetti {
+            0% { transform: translateY(-100px) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(1000px) rotate(360deg); opacity: 0; }
+        }
+
+        @keyframes typing {
+            from { width: 0; }
+            to { width: 100%; }
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+
+        @keyframes shimmer {
+            0% { background-position: -1000px 0; }
+            100% { background-position: 1000px 0; }
+        }
+
+        @keyframes wave {
+            0% { transform: translateX(0); }
+            50% { transform: translateX(-10px); }
+            100% { transform: translateX(0); }
+        }
+
+        .floating {
+            animation: float 5s ease-in-out infinite;
+        }
+
+        .pulse {
+            animation: pulse 3s ease-in-out infinite;
+        }
+
+        .glow {
+            animation: glow 2s ease-in-out infinite;
+        }
+
+        .slide-in-left {
+            animation: slideInFromLeft 0.8s ease-out;
+        }
+
+        .slide-in-right {
+            animation: slideInFromRight 0.8s ease-out;
+        }
+
+        .fade-in-up {
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        .rotate {
+            animation: rotate 10s linear infinite;
+        }
+
+        .progress-animation {
+            animation: progress 2s ease-in-out infinite;
+        }
+
+        .typing {
+            overflow: hidden;
+            white-space: nowrap;
+            animation: typing 3.5s steps(40, end), blink 0.75s step-end infinite;
+        }
+
+        .wave {
+            animation: wave 2s ease-in-out infinite;
+        }
+
+        /* العناصر التفاعلية المتقدمة */
+        .interactive-card {
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .interactive-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: var(--transition-slow);
+        }
+
+        .interactive-card:hover::before {
+            left: 100%;
+        }
+
+        .hover-lift:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-xl);
+        }
+
+        /* شريط التقدم المتقدم */
+        .progress-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 0%;
+            height: 4px;
+            background: var(--gradient-primary);
+            z-index: 1001;
+            transition: width 0.3s ease;
+            box-shadow: 0 0 10px rgba(0, 51, 160, 0.5);
+        }
+
+        /* زر العودة للأعلى المتقدم */
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            width: 60px;
+            height: 60px;
+            background: var(--gradient-primary);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            cursor: pointer;
+            z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .back-to-top.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .back-to-top:hover {
+            background: var(--primary-dark);
+            transform: translateY(-5px) scale(1.1);
+            box-shadow: var(--shadow-xl);
+        }
+
+        /* واجهة تسجيل الدخول فائقة الجمال */
+        .login-container {
+            min-height: 100vh;
+            background: var(--gradient-dark);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .login-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 80%, rgba(255, 204, 0, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(0, 204, 102, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 40% 40%, rgba(0, 102, 204, 0.1) 0%, transparent 50%);
+            z-index: 0;
+        }
+
+        .login-container::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320"><path fill="%2300184a" fill-opacity="0.2" d="M0,96L48,112C96,128,192,160,288,186.7C384,213,480,235,576,213.3C672,192,768,128,864,128C960,128,1056,192,1152,197.3C1248,203,1344,149,1392,122.7L1440,96L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path></svg>');
+            background-size: cover;
+            background-position: bottom;
+            z-index: 0;
+        }
+
+        .login-box {
+            width: 100%;
+            max-width: 480px;
+            background: rgba(255, 255, 255, 0.12);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-radius: var(--border-radius-xl);
+            padding: 50px 40px;
+            box-shadow: var(--shadow-xl);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            position: relative;
+            z-index: 1;
+            transition: var(--transition);
+        }
+
+        .login-box:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.3);
+        }
+
+        .login-logo {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .login-logo .logo-icon {
+            width: 100px;
+            height: 100px;
+            margin: 0 auto 20px;
+            font-size: 45px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary);
+            box-shadow: var(--shadow-lg);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .login-logo .logo-icon::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: conic-gradient(transparent, rgba(255, 255, 255, 0.8), transparent);
+            animation: rotate 4s linear infinite;
+        }
+
+        .login-logo .logo-icon i {
+            position: relative;
+            z-index: 1;
+            background: white;
+            width: 90px;
+            height: 90px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .login-logo h1 {
+            font-size: 32px;
+            color: white;
+            font-weight: 900;
+            margin-bottom: 10px;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        .login-logo p {
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 18px;
+            font-weight: 500;
+        }
+
+        .login-form {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+
+        .input-group {
+            position: relative;
+        }
+
+        .input-group i {
+            position: absolute;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 20px;
+            transition: var(--transition);
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 20px 60px 20px 20px;
+            background: rgba(255, 255, 255, 0.12);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 15px;
+            color: white;
+            font-size: 18px;
+            font-weight: 500;
+            transition: var(--transition);
+        }
+
+        .input-group input:focus {
+            outline: none;
+            border-color: rgba(255, 255, 255, 0.5);
+            background: rgba(255, 255, 255, 0.18);
+            box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.1);
+        }
+
+        .input-group input::placeholder {
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        .input-group input:focus + i {
+            color: var(--secondary);
+            transform: translateY(-50%) scale(1.2);
+        }
+
+        .login-btn {
+            background: var(--gradient-secondary);
+            color: var(--primary-dark);
+            border: none;
+            padding: 20px;
+            border-radius: 15px;
+            font-size: 20px;
+            font-weight: 800;
+            cursor: pointer;
+            transition: var(--transition);
+            margin-top: 15px;
+            box-shadow: 0 5px 15px rgba(255, 204, 0, 0.4);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .login-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+            transition: 0.5s;
+        }
+
+        .login-btn:hover::before {
+            left: 100%;
+        }
+
+        .login-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(255, 204, 0, 0.6);
+        }
+
+        .login-btn:active {
+            transform: translateY(0);
+        }
+
+        .message {
+            padding: 18px;
+            border-radius: 12px;
+            margin-top: 25px;
+            text-align: center;
+            font-weight: 700;
+            display: none;
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            font-size: 16px;
+        }
+
+        .success {
+            background: rgba(0, 204, 102, 0.2);
+            border: 1px solid rgba(0, 204, 102, 0.4);
+            color: #00ff88;
+        }
+
+        .error {
+            background: rgba(255, 51, 51, 0.2);
+            border: 1px solid rgba(255, 51, 51, 0.4);
+            color: #ff6666;
+        }
+
+        /* الهيدر فائق الجمال */
+        header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            color: var(--dark);
+            padding: 18px 0;
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            transition: var(--transition);
+        }
+
+        header.scrolled {
+            padding: 12px 0;
+            background: rgba(255, 255, 255, 0.98);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo-icon {
+            width: 55px;
+            height: 55px;
+            background: var(--gradient-primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 24px;
+            font-weight: bold;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .logo:hover .logo-icon {
+            transform: rotate(15deg) scale(1.1);
+        }
+
+        .logo h1 {
+            font-size: 1.8rem;
+            font-weight: 900;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 10px;
+        }
+
+        nav ul li a {
+            color: var(--dark);
+            text-decoration: none;
+            font-weight: 700;
+            padding: 12px 24px;
+            border-radius: 30px;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        nav ul li a::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: var(--gradient-primary);
+            transition: var(--transition);
+            z-index: -1;
+        }
+
+        nav ul li a:hover::before, nav ul li a.active::before {
+            left: 0;
+        }
+
+        nav ul li a:hover, nav ul li a.active {
+            color: white;
+            transform: translateY(-3px);
+            box-shadow: var(--shadow);
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            background: rgba(0, 51, 160, 0.05);
+            padding: 10px 20px;
+            border-radius: 30px;
+            transition: var(--transition);
+            cursor: pointer;
+        }
+
+        .user-info:hover {
+            background: rgba(0, 51, 160, 0.1);
+            transform: translateY(-3px);
+        }
+
+        .user-avatar {
+            width: 45px;
+            height: 45px;
+            background: var(--gradient-primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 800;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .user-info:hover .user-avatar {
+            transform: scale(1.1) rotate(10deg);
+        }
+
+        .user-name {
+            font-weight: 700;
+            color: var(--primary);
+            font-size: 16px;
+        }
+
+        /* المحتوى الرئيسي المتقدم */
+        .main-content {
+            padding: 50px 0;
+            min-height: calc(100vh - 160px);
+        }
+
+        .page-title {
+            color: var(--primary);
+            margin-bottom: 40px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid var(--gray-light);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            font-size: 32px;
+            font-weight: 900;
+            position: relative;
+        }
+
+        .page-title::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            right: 0;
+            width: 100px;
+            height: 4px;
+            background: var(--gradient-primary);
+            border-radius: 2px;
+        }
+
+        .page-title i {
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-size: 36px;
+        }
+
+        /* بطاقات الإحصائيات المتطورة */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 60px;
+        }
+
+        .stat-card {
+            background: white;
+            border-radius: var(--border-radius-lg);
+            padding: 35px 30px;
+            box-shadow: var(--shadow);
+            display: flex;
+            align-items: center;
+            gap: 25px;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 6px;
+            height: 100%;
+            background: var(--gradient-primary);
+        }
+
+        .stat-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-xl);
+        }
+
+        .stat-icon {
+            width: 80px;
+            height: 80px;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            flex-shrink: 0;
+            transition: var(--transition);
+        }
+
+        .stat-card:hover .stat-icon {
+            transform: scale(1.1) rotate(5deg);
+        }
+
+        .stat-icon.blue {
+            background: linear-gradient(135deg, rgba(0, 51, 160, 0.1), rgba(0, 102, 204, 0.1));
+            color: var(--primary);
+        }
+
+        .stat-icon.green {
+            background: linear-gradient(135deg, rgba(0, 204, 102, 0.1), rgba(0, 230, 118, 0.1));
+            color: var(--accent);
+        }
+
+        .stat-icon.orange {
+            background: linear-gradient(135deg, rgba(255, 153, 0, 0.1), rgba(255, 179, 71, 0.1));
+            color: #ff9900;
+        }
+
+        .stat-icon.purple {
+            background: linear-gradient(135deg, rgba(153, 51, 255, 0.1), rgba(178, 102, 255, 0.1));
+            color: #9933ff;
+        }
+
+        .stat-info h3 {
+            font-size: 2.5rem;
+            margin-bottom: 8px;
+            font-weight: 900;
+            color: var(--primary);
+        }
+
+        .stat-info p {
+            color: var(--gray);
+            font-size: 1.1rem;
+            font-weight: 700;
+        }
+
+        /* رأس القسم المتطور */
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .section-title {
+            font-size: 28px;
+            font-weight: 900;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            right: 0;
+            width: 80px;
+            height: 4px;
+            background: var(--gradient-primary);
+            border-radius: 2px;
+        }
+
+        .section-controls {
+            display: flex;
+            gap: 15px;
+        }
+
+        .btn {
+            padding: 12px 25px;
+            border-radius: 30px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border: none;
+            font-family: 'Cairo', sans-serif;
+            font-size: 16px;
+        }
+
+        .btn-primary {
+            background: var(--gradient-primary);
+            color: white;
+            box-shadow: 0 5px 15px rgba(0, 51, 160, 0.4);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0, 51, 160, 0.6);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+        }
+
+        .btn-outline:hover {
+            background: rgba(0, 51, 160, 0.05);
+            transform: translateY(-3px);
+        }
+
+        /* قسم اللاعبين المتطور */
+        .players-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 30px;
+            margin-bottom: 60px;
+        }
+
+        .player-card {
+            background: white;
+            border-radius: var(--border-radius-lg);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .player-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-xl);
+        }
+
+        .player-header {
+            padding: 30px;
+            background: var(--gradient-primary);
+            color: white;
+            display: flex;
+            align-items: center;
+            gap: 25px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .player-header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.1);
+            transform: rotate(30deg);
+        }
+
+        .player-avatar {
+            width: 90px;
+            height: 90px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 36px;
+            position: relative;
+            z-index: 1;
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            transition: var(--transition);
+        }
+
+        .player-card:hover .player-avatar {
+            transform: scale(1.1) rotate(5deg);
+            border-color: rgba(255, 255, 255, 0.5);
+        }
+
+        .player-info h3 {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .player-role {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            position: relative;
+            z-index: 1;
+        }
+
+        .captain-badge {
+            display: inline-block;
+            background: var(--secondary);
+            color: var(--primary-dark);
+            padding: 6px 18px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 900;
+            margin-top: 10px;
+            position: relative;
+            z-index: 1;
+            box-shadow: 0 3px 10px rgba(255, 204, 0, 0.3);
+        }
+
+        .player-details {
+            padding: 25px 30px;
+        }
+
+        .player-details p {
+            margin-bottom: 20px;
+            color: var(--gray);
+            line-height: 1.7;
+        }
+
+        .player-stats {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 20px;
+        }
+
+        .stat {
+            text-align: center;
+            flex: 1;
+        }
+
+        .stat-value {
+            font-weight: 900;
+            font-size: 1.5rem;
+            color: var(--primary);
+            margin-bottom: 8px;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            color: var(--gray);
+            font-weight: 600;
+        }
+
+        /* قسم مساعد الفريق المتطور */
+        .assistant-section {
+            background: white;
+            border-radius: var(--border-radius-lg);
+            padding: 50px;
+            box-shadow: var(--shadow);
+            margin-bottom: 60px;
+            display: flex;
+            gap: 50px;
+            align-items: center;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .assistant-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 10% 20%, rgba(0, 51, 160, 0.03) 0%, transparent 50%),
+                radial-gradient(circle at 90% 80%, rgba(255, 204, 0, 0.03) 0%, transparent 50%);
+        }
+
+        .assistant-section:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-xl);
+        }
+
+        .assistant-avatar {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            background: var(--gradient-primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 60px;
+            flex-shrink: 0;
+            box-shadow: var(--shadow-lg);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .assistant-section:hover .assistant-avatar {
+            transform: scale(1.05) rotate(5deg);
+        }
+
+        .assistant-avatar::before {
+            content: '';
+            position: absolute;
+            top: -10px;
+            left: -10px;
+            right: -10px;
+            bottom: -10px;
+            background: conic-gradient(transparent, rgba(255, 255, 255, 0.8), transparent);
+            animation: rotate 4s linear infinite;
+        }
+
+        .assistant-avatar i {
+            position: relative;
+            z-index: 1;
+            background: var(--gradient-primary);
+            width: 170px;
+            height: 170px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .assistant-info h2 {
+            color: var(--primary);
+            margin-bottom: 15px;
+            font-size: 2.2rem;
+            font-weight: 900;
+        }
+
+        .assistant-role {
+            color: var(--secondary);
+            margin-bottom: 20px;
+            font-size: 1.4rem;
+            font-weight: 800;
+        }
+
+        .assistant-info p {
+            color: var(--gray);
+            line-height: 1.8;
+            font-size: 1.1rem;
+        }
+
+        /* قسم الفيديوهات المتطور */
+        .videos-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+            gap: 30px;
+            margin-bottom: 60px;
+        }
+
+        .video-card {
+            background: white;
+            border-radius: var(--border-radius-lg);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .video-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-xl);
+        }
+
+        .video-thumbnail {
+            height: 220px;
+            background: var(--gradient-dark);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .video-thumbnail::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 70% 70%, rgba(255, 204, 0, 0.1) 0%, transparent 50%);
+        }
+
+        .play-icon {
+            width: 80px;
+            height: 80px;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            color: var(--primary);
+            cursor: pointer;
+            position: relative;
+            z-index: 1;
+            transition: var(--transition);
+        }
+
+        .video-card:hover .play-icon {
+            transform: scale(1.1);
+            background: white;
+        }
+
+        .video-duration {
+            position: absolute;
+            bottom: 20px;
+            left: 20px;
+            background: rgba(0, 0, 0, 0.7);
+            color: white;
+            padding: 6px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 700;
+            z-index: 1;
+        }
+
+        .video-info {
+            padding: 25px 30px;
+        }
+
+        .video-info h3 {
+            margin-bottom: 15px;
+            color: var(--primary);
+            font-size: 1.3rem;
+            font-weight: 800;
+        }
+
+        .video-info p {
+            color: var(--gray);
+            margin-bottom: 20px;
+            line-height: 1.7;
+        }
+
+        .video-meta {
+            display: flex;
+            justify-content: space-between;
+            color: var(--gray);
+            font-size: 0.95rem;
+            font-weight: 700;
+        }
+
+        .video-meta span {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* الفوتر المتطور */
+        footer {
+            background: var(--gradient-dark);
+            color: white;
+            padding: 60px 0 25px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 10%, rgba(255, 204, 0, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 90%, rgba(0, 204, 102, 0.1) 0%, transparent 50%);
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 50px;
+            margin-bottom: 50px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .footer-logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .footer-logo .logo-icon {
+            width: 55px;
+            height: 55px;
+            background: white;
+            color: var(--primary);
+            font-size: 24px;
+        }
+
+        .footer-logo h2 {
+            font-size: 1.8rem;
+            font-weight: 900;
+        }
+
+        .footer-about p {
+            margin-bottom: 25px;
+            opacity: 0.8;
+            line-height: 1.7;
+            font-size: 1.05rem;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+        }
+
+        .social-links a {
+            width: 45px;
+            height: 45px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 20px;
+            transition: var(--transition);
+        }
+
+        .social-links a:hover {
+            background: var(--secondary);
+            color: var(--primary-dark);
+            transform: translateY(-5px) scale(1.1);
+        }
+
+        .footer-links h3 {
+            font-size: 1.3rem;
+            margin-bottom: 25px;
+            position: relative;
+            padding-bottom: 12px;
+            font-weight: 800;
+        }
+
+        .footer-links h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 60px;
+            height: 3px;
+            background: var(--secondary);
+            border-radius: 2px;
+        }
+
+        .footer-links ul {
+            list-style: none;
+        }
+
+        .footer-links ul li {
+            margin-bottom: 15px;
+        }
+
+        .footer-links ul li a {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 600;
+        }
+
+        .footer-links ul li a:hover {
+            color: var(--secondary);
+            transform: translateX(8px);
+        }
+
+        .footer-contact h3 {
+            font-size: 1.3rem;
+            margin-bottom: 25px;
+            position: relative;
+            padding-bottom: 12px;
+            font-weight: 800;
+        }
+
+        .footer-contact h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 60px;
+            height: 3px;
+            background: var(--secondary);
+            border-radius: 2px;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .contact-icon {
+            width: 45px;
+            height: 45px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            flex-shrink: 0;
+            transition: var(--transition);
+        }
+
+        .contact-item:hover .contact-icon {
+            background: var(--secondary);
+            color: var(--primary-dark);
+            transform: scale(1.1);
+        }
+
+        .contact-details p {
+            opacity: 0.8;
+            font-size: 1rem;
+            font-weight: 600;
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 35px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 1rem;
+            opacity: 0.7;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* التجاوب المتقدم */
+        @media (max-width: 1200px) {
+            .players-grid {
+                grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            }
+            
+            .videos-grid {
+                grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+            }
+        }
+
+        @media (max-width: 992px) {
+            .assistant-section {
+                flex-direction: column;
+                text-align: center;
+                padding: 40px;
+            }
+            
+            .footer-content {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .section-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 20px;
+            }
+            
+            .section-controls {
+                width: 100%;
+                justify-content: space-between;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 20px;
+            }
+            
+            nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .players-grid, .videos-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .footer-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .login-box {
+                padding: 40px 30px;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .login-box {
+                padding: 30px 20px;
+            }
+            
+            .player-header {
+                flex-direction: column;
+                text-align: center;
+                gap: 20px;
+            }
+            
+            .assistant-section {
+                padding: 30px 20px;
+            }
+            
+            .page-title {
+                font-size: 28px;
+            }
+            
+            .section-title {
+                font-size: 24px;
+            }
+        }
+
+        /* مشغل الفيديو المتقدم */
+        .video-player-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            z-index: 2000;
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+        }
+
+        .video-player-container {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 90%;
+            max-width: 1000px;
+            background: var(--dark);
+            border-radius: var(--border-radius-lg);
+            overflow: hidden;
+            box-shadow: 0 0 50px rgba(0, 0, 0, 0.5);
+        }
+
+        .video-player-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 30px;
+            background: rgba(0, 0, 0, 0.7);
+            color: white;
+        }
+
+        .video-player-title {
+            font-size: 1.4rem;
+            font-weight: 700;
+        }
+
+        .video-player-close {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 24px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .video-player-close:hover {
+            color: var(--secondary);
+            transform: scale(1.1);
+        }
+
+        .video-player-content {
+            position: relative;
+            width: 100%;
+            height: 0;
+            padding-bottom: 56.25%; /* نسبة 16:9 */
+        }
+
+        .video-player {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #000;
+        }
+
+        .video-player-controls {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 30px;
+            background: rgba(0, 0, 0, 0.7);
+            color: white;
+        }
+
+        .video-controls-left, .video-controls-right {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .video-control-btn {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 18px;
+            cursor: pointer;
+            transition: var(--transition);
+            padding: 8px;
+            border-radius: 5px;
+        }
+
+        .video-control-btn:hover {
+            background: rgba(255, 255, 255, 0.1);
+            color: var(--secondary);
+        }
+
+        .video-progress-bar {
+            flex-grow: 1;
+            height: 5px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 5px;
+            margin: 0 15px;
+            position: relative;
+            cursor: pointer;
+        }
+
+        .video-progress {
+            position: absolute;
+            top: 0;
+            left: 0;
+            height: 100%;
+            background: var(--gradient-primary);
+            border-radius: 5px;
+            width: 0%;
+            transition: width 0.1s ease;
+        }
+
+        .video-time {
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        /* قسم فيديوهات اللاعبين */
+        .player-videos-section {
+            background: white;
+            border-radius: var(--border-radius-lg);
+            padding: 50px;
+            box-shadow: var(--shadow);
+            margin-bottom: 60px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .player-videos-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 10% 20%, rgba(0, 51, 160, 0.03) 0%, transparent 50%),
+                radial-gradient(circle at 90% 80%, rgba(255, 204, 0, 0.03) 0%, transparent 50%);
+        }
+
+        .player-videos-tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+
+        .player-video-tab {
+            padding: 12px 25px;
+            background: var(--gray-light);
+            border-radius: 30px;
+            cursor: pointer;
+            transition: var(--transition);
+            font-weight: 600;
+            border: none;
+            font-family: 'Cairo', sans-serif;
+        }
+
+        .player-video-tab.active {
+            background: var(--gradient-primary);
+            color: white;
+            box-shadow: 0 5px 15px rgba(0, 51, 160, 0.4);
+        }
+
+        .player-video-tab:hover:not(.active) {
+            background: #dae0e5;
+        }
+
+        .player-videos-content {
+            display: none;
+        }
+
+        .player-videos-content.active {
+            display: block;
+        }
+
+        .player-videos-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+        }
+
+        /* قسم الأخبار */
+        .news-section {
+            background: white;
+            border-radius: var(--border-radius-lg);
+            padding: 50px;
+            box-shadow: var(--shadow);
+            margin-bottom: 60px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .news-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 10% 20%, rgba(0, 51, 160, 0.03) 0%, transparent 50%),
+                radial-gradient(circle at 90% 80%, rgba(255, 204, 0, 0.03) 0%, transparent 50%);
+        }
+
+        .news-filters {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+
+        .news-filter {
+            padding: 10px 20px;
+            background: var(--gray-light);
+            border-radius: 30px;
+            cursor: pointer;
+            transition: var(--transition);
+            font-weight: 600;
+            border: none;
+            font-family: 'Cairo', sans-serif;
+        }
+
+        .news-filter.active {
+            background: var(--gradient-primary);
+            color: white;
+            box-shadow: 0 5px 15px rgba(0, 51, 160, 0.4);
+        }
+
+        .news-filter:hover:not(.active) {
+            background: #dae0e5;
+        }
+
+        .news-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 30px;
+        }
+
+        .news-card {
+            background: white;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            border: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        .news-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-xl);
+        }
+
+        .news-image {
+            height: 200px;
+            background: var(--gradient-dark);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .news-image::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 70% 70%, rgba(255, 204, 0, 0.1) 0%, transparent 50%);
+        }
+
+        .news-category {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background: var(--secondary);
+            color: var(--primary-dark);
+            padding: 6px 15px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 900;
+            z-index: 1;
+        }
+
+        .news-content {
+            padding: 25px;
+        }
+
+        .news-content h3 {
+            margin-bottom: 15px;
+            color: var(--primary);
+            font-size: 1.3rem;
+            font-weight: 800;
+            line-height: 1.4;
+        }
+
+        .news-content p {
+            color: var(--gray);
+            margin-bottom: 20px;
+            line-height: 1.7;
+        }
+
+        .news-meta {
+            display: flex;
+            justify-content: space-between;
+            color: var(--gray);
+            font-size: 0.9rem;
+            font-weight: 700;
+        }
+
+        .news-meta span {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* الحنكشات الإضافية */
+        .fun-features {
+            display: flex;
+            gap: 30px;
+            margin-bottom: 60px;
+            flex-wrap: wrap;
+        }
+
+        .fun-card {
+            flex: 1;
+            min-width: 300px;
+            background: white;
+            border-radius: var(--border-radius-lg);
+            padding: 30px;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .fun-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: var(--gradient-primary);
+        }
+
+        .fun-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-xl);
+        }
+
+        .fun-icon {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 20px;
+            background: linear-gradient(135deg, rgba(0, 51, 160, 0.1), rgba(0, 102, 204, 0.1));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            color: var(--primary);
+            transition: var(--transition);
+        }
+
+        .fun-card:hover .fun-icon {
+            transform: scale(1.1) rotate(5deg);
+            background: linear-gradient(135deg, rgba(0, 51, 160, 0.15), rgba(0, 102, 204, 0.15));
+        }
+
+        .fun-card h3 {
+            font-size: 1.4rem;
+            margin-bottom: 15px;
+            color: var(--primary);
+            font-weight: 800;
+        }
+
+        .fun-card p {
+            color: var(--gray);
+            line-height: 1.7;
+        }
+
+        /* ساعة متحركة */
+        .clock-container {
+            background: var(--gradient-primary);
+            color: white;
+            padding: 20px;
+            border-radius: var(--border-radius);
+            text-align: center;
+            margin-bottom: 30px;
+            box-shadow: var(--shadow);
+        }
+
+        .clock-time {
+            font-size: 3rem;
+            font-weight: 900;
+            margin-bottom: 10px;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        .clock-date {
+            font-size: 1.2rem;
+            font-weight: 600;
+            opacity: 0.9;
+        }
+
+        /* مؤثرات الكونفيتي */
+        .confetti {
+            position: fixed;
+            width: 15px;
+            height: 15px;
+            background: var(--secondary);
+            opacity: 0;
+            z-index: 9999;
+            pointer-events: none;
+        }
+
+        /* قسم المباريات القادمة */
+        .matches-section {
+            background: white;
+            border-radius: var(--border-radius-lg);
+            padding: 50px;
+            box-shadow: var(--shadow);
+            margin-bottom: 60px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .matches-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 10% 20%, rgba(0, 51, 160, 0.03) 0%, transparent 50%),
+                radial-gradient(circle at 90% 80%, rgba(255, 204, 0, 0.03) 0%, transparent 50%);
+        }
+
+        .matches-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+        }
+
+        .match-card {
+            background: white;
+            border-radius: var(--border-radius);
+            padding: 25px;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            text-align: center;
+            border: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        .match-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .match-teams {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .team {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+            flex: 1;
+        }
+
+        .team-logo {
+            width: 60px;
+            height: 60px;
+            background: var(--gradient-primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 24px;
+        }
+
+        .team-name {
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+
+        .vs {
+            font-weight: 900;
+            color: var(--primary);
+            font-size: 1.2rem;
+            margin: 0 15px;
+        }
+
+        .match-info {
+            margin-top: 15px;
+        }
+
+        .match-date {
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 5px;
+        }
+
+        .match-stadium {
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+
+        /* قسم التحديات */
+        .challenges-section {
+            background: white;
+            border-radius: var(--border-radius-lg);
+            padding: 50px;
+            box-shadow: var(--shadow);
+            margin-bottom: 60px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .challenges-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 10% 20%, rgba(0, 51, 160, 0.03) 0%, transparent 50%),
+                radial-gradient(circle at 90% 80%, rgba(255, 204, 0, 0.03) 0%, transparent 50%);
+        }
+
+        .challenges-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .challenge-card {
+            background: white;
+            border-radius: var(--border-radius);
+            padding: 25px;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            border: 1px solid rgba(0, 0, 0, 0.05);
+            text-align: center;
+        }
+
+        .challenge-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .challenge-icon {
+            width: 70px;
+            height: 70px;
+            margin: 0 auto 15px;
+            background: linear-gradient(135deg, rgba(0, 51, 160, 0.1), rgba(0, 102, 204, 0.1));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            color: var(--primary);
+        }
+
+        .challenge-title {
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+            color: var(--primary);
+            font-weight: 800;
+        }
+
+        .challenge-description {
+            color: var(--gray);
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+
+        .challenge-progress {
+            height: 8px;
+            background: var(--gray-light);
+            border-radius: 4px;
+            margin-bottom: 10px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: var(--gradient-primary);
+            border-radius: 4px;
+            transition: width 0.5s ease;
+        }
+
+        .challenge-stats {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.9rem;
+            color: var(--gray);
+            font-weight: 600;
+        }
+
+        /* قسم الإنجازات */
+        .achievements-section {
+            background: white;
+            border-radius: var(--border-radius-lg);
+            padding: 50px;
+            box-shadow: var(--shadow);
+            margin-bottom: 60px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .achievements-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 10% 20%, rgba(0, 51, 160, 0.03) 0%, transparent 50%),
+                radial-gradient(circle at 90% 80%, rgba(255, 204, 0, 0.03) 0%, transparent 50%);
+        }
+
+        .achievements-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 25px;
+        }
+
+        .achievement-card {
+            background: white;
+            border-radius: var(--border-radius);
+            padding: 25px;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            text-align: center;
+            border: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        .achievement-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .achievement-badge {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 15px;
+            background: var(--gradient-primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 32px;
+            position: relative;
+        }
+
+        .achievement-badge::before {
+            content: '';
+            position: absolute;
+            top: -5px;
+            left: -5px;
+            right: -5px;
+            bottom: -5px;
+            border-radius: 50%;
+            background: conic-gradient(transparent, var(--secondary), transparent);
+            animation: rotate 2s linear infinite;
+            z-index: -1;
+        }
+
+        .achievement-title {
+            font-size: 1.1rem;
+            margin-bottom: 10px;
+            color: var(--primary);
+            font-weight: 800;
+        }
+
+        .achievement-description {
+            color: var(--gray);
+            font-size: 0.9rem;
+            line-height: 1.5;
+        }
+
+        /* مؤثرات النص المتحرك */
+        .typing-container {
+            background: var(--gradient-dark);
+            color: white;
+            padding: 30px;
+            border-radius: var(--border-radius);
+            margin-bottom: 30px;
+            text-align: center;
+            box-shadow: var(--shadow);
+        }
+
+        .typing-text {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+            min-height: 60px;
+        }
+
+        .typing-subtext {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        /* تحسينات إضافية */
+        .floating-shapes {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            overflow: hidden;
+            z-index: 0;
+        }
+
+        .floating-shape {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            animation: float 15s infinite linear;
+        }
+
+        .floating-shape:nth-child(1) {
+            width: 80px;
+            height: 80px;
+            top: 10%;
+            left: 10%;
+            animation-delay: 0s;
+        }
+
+        .floating-shape:nth-child(2) {
+            width: 120px;
+            height: 120px;
+            top: 20%;
+            left: 80%;
+            animation-delay: 2s;
+        }
+
+        .floating-shape:nth-child(3) {
+            width: 60px;
+            height: 60px;
+            top: 70%;
+            left: 20%;
+            animation-delay: 4s;
+        }
+
+        .floating-shape:nth-child(4) {
+            width: 100px;
+            height: 100px;
+            top: 60%;
+            left: 70%;
+            animation-delay: 6s;
+        }
+
+        .hero-section {
+            background: var(--gradient-primary);
+            color: white;
+            padding: 80px 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            margin-bottom: 60px;
+        }
+
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 80%, rgba(255, 255, 255, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(255, 204, 0, 0.1) 0%, transparent 50%);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-title {
+            font-size: 3.5rem;
+            font-weight: 900;
+            margin-bottom: 20px;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        .hero-subtitle {
+            font-size: 1.5rem;
+            margin-bottom: 30px;
+            opacity: 0.9;
+        }
+
+        .hero-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .hero-btn {
+            padding: 15px 30px;
+            border-radius: 30px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border: none;
+            font-family: 'Cairo', sans-serif;
+            font-size: 18px;
+        }
+
+        .hero-btn-primary {
+            background: white;
+            color: var(--primary);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .hero-btn-primary:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+        }
+
+        .hero-btn-outline {
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+
+        .hero-btn-outline:hover {
+            background: rgba(255, 255, 255, 0.1);
+            transform: translateY(-5px);
+        }
+
+        .feature-highlight {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+            margin-bottom: 80px;
+        }
+
+        .feature-highlight:nth-child(even) {
+            flex-direction: row-reverse;
+        }
+
+        .feature-image {
+            flex: 1;
+            height: 400px;
+            background: var(--gradient-primary);
+            border-radius: var(--border-radius-lg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 100px;
+            box-shadow: var(--shadow-xl);
+        }
+
+        .feature-content {
+            flex: 1;
+        }
+
+        .feature-title {
+            font-size: 2.5rem;
+            font-weight: 900;
+            margin-bottom: 20px;
+            color: var(--primary);
+        }
+
+        .feature-description {
+            font-size: 1.2rem;
+            color: var(--gray);
+            line-height: 1.7;
+            margin-bottom: 30px;
+        }
+
+        .feature-list {
+            list-style: none;
+        }
+
+        .feature-list li {
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+
+        .feature-list li i {
+            color: var(--accent);
+            font-size: 1.3rem;
+        }
+
+        .notification-badge {
+            position: absolute;
+            top: -5px;
+            left: -5px;
+            background: var(--accent);
+            color: white;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.7rem;
+            font-weight: 900;
+            z-index: 10;
+        }
+
+        .theme-toggle {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 60px;
+            height: 60px;
+            background: var(--gradient-primary);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            cursor: pointer;
+            z-index: 1000;
+            box-shadow: var(--shadow-lg);
+            transition: var(--transition);
+        }
+
+        .theme-toggle:hover {
+            transform: scale(1.1) rotate(15deg);
+        }
+
+        /* الوضع الداكن */
+        body.dark-mode {
+            background: #121212;
+            color: #e0e0e0;
+        }
+
+        body.dark-mode .main-content {
+            background: #121212;
+        }
+
+        body.dark-mode header {
+            background: rgba(30, 30, 30, 0.95);
+            color: #e0e0e0;
+        }
+
+        body.dark-mode .logo h1 {
+            background: var(--gradient-secondary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        body.dark-mode nav ul li a {
+            color: #e0e0e0;
+        }
+
+        body.dark-mode .user-info {
+            background: rgba(255, 204, 0, 0.1);
+        }
+
+        body.dark-mode .user-name {
+            color: var(--secondary);
+        }
+
+        body.dark-mode .stat-card,
+        body.dark-mode .player-card,
+        body.dark-mode .assistant-section,
+        body.dark-mode .video-card,
+        body.dark-mode .player-videos-section,
+        body.dark-mode .news-section,
+        body.dark-mode .matches-section,
+        body.dark-mode .challenges-section,
+        body.dark-mode .achievements-section,
+        body.dark-mode .fun-card {
+            background: #1e1e1e;
+            color: #e0e0e0;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        body.dark-mode .stat-info p,
+        body.dark-mode .player-details p,
+        body.dark-mode .assistant-info p,
+        body.dark-mode .video-info p,
+        body.dark-mode .news-content p,
+        body.dark-mode .match-stadium,
+        body.dark-mode .challenge-description,
+        body.dark-mode .achievement-description,
+        body.dark-mode .fun-card p {
+            color: #b0b0b0;
+        }
+
+        body.dark-mode .section-title,
+        body.dark-mode .page-title {
+            color: var(--secondary);
+        }
+
+        body.dark-mode .btn-outline {
+            color: var(--secondary);
+            border-color: var(--secondary);
+        }
+
+        body.dark-mode .btn-outline:hover {
+            background: rgba(255, 204, 0, 0.1);
+        }
+
+        /* تحسينات إضافية للوضع الداكن */
+        body.dark-mode .news-filter,
+        body.dark-mode .player-video-tab {
+            background: #2d2d2d;
+            color: #e0e0e0;
+        }
+
+        body.dark-mode .news-filter:hover:not(.active),
+        body.dark-mode .player-video-tab:hover:not(.active) {
+            background: #3d3d3d;
+        }
+
+        body.dark-mode .progress-fill {
+            background: var(--gradient-secondary);
+        }
+
+        body.dark-mode .floating-shape {
+            background: rgba(255, 204, 0, 0.1);
+        }
+        /* كل الأنماط الأصلية تبقى كما هي */
+        
+        /* إضافة أنماط جديدة للصفحات الشخصية والإشعارات */
+        
+        /* صفحة اللاعب الشخصية */
+        .player-profile-page {
+            display: none;
+            animation: fadeInUp 0.8s ease-out;
+        }
+        
+        .profile-header {
+            background: var(--gradient-primary);
+            color: white;
+            padding: 40px 0;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .profile-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 80%, rgba(255, 255, 255, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(255, 204, 0, 0.1) 0%, transparent 50%);
+        }
+        
+        .profile-avatar {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 60px;
+            margin: 0 auto 20px;
+            border: 5px solid rgba(255, 255, 255, 0.3);
+            position: relative;
+            z-index: 1;
+        }
+        
+        .profile-info {
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .profile-name {
+            font-size: 2.5rem;
+            font-weight: 900;
+            margin-bottom: 10px;
+        }
+        
+        .profile-role {
+            font-size: 1.4rem;
+            opacity: 0.9;
+            margin-bottom: 20px;
+        }
+        
+        .profile-stats {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+        
+        .profile-stat {
+            text-align: center;
+        }
+        
+        .profile-stat-value {
+            font-size: 2rem;
+            font-weight: 900;
+            margin-bottom: 5px;
+        }
+        
+        .profile-stat-label {
+            font-size: 1rem;
+            opacity: 0.8;
+        }
+        
+        .profile-content {
+            padding: 50px 0;
+        }
+        
+        .stats-chart {
+            background: white;
+            border-radius: var(--border-radius-lg);
+            padding: 30px;
+            box-shadow: var(--shadow);
+            margin-bottom: 30px;
+        }
+        
+        .chart-container {
+            height: 300px;
+            position: relative;
+        }
+        
+        .personal-goals {
+            background: white;
+            border-radius: var(--border-radius-lg);
+            padding: 30px;
+            box-shadow: var(--shadow);
+            margin-bottom: 30px;
+        }
+        
+        .goal-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 15px 0;
+            border-bottom: 1px solid var(--gray-light);
+        }
+        
+        .goal-item:last-child {
+            border-bottom: none;
+        }
+        
+        .goal-checkbox {
+            width: 24px;
+            height: 24px;
+            border: 2px solid var(--primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .goal-checkbox.checked {
+            background: var(--accent);
+            border-color: var(--accent);
+        }
+        
+        .goal-checkbox.checked::after {
+            content: '✓';
+            color: white;
+            font-weight: bold;
+        }
+        
+        .goal-info {
+            flex: 1;
+        }
+        
+        .goal-title {
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+        
+        .goal-description {
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+        
+        .goal-progress {
+            height: 6px;
+            background: var(--gray-light);
+            border-radius: 3px;
+            margin-top: 8px;
+            overflow: hidden;
+        }
+        
+        .goal-progress-fill {
+            height: 100%;
+            background: var(--gradient-primary);
+            border-radius: 3px;
+            transition: width 0.5s ease;
+        }
+        
+        .motivational-section {
+            background: white;
+            border-radius: var(--border-radius-lg);
+            padding: 30px;
+            box-shadow: var(--shadow);
+            margin-bottom: 30px;
+        }
+        
+        .motivational-messages {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        
+        .message-item {
+            display: flex;
+            gap: 15px;
+            padding: 15px;
+            background: var(--gray-light);
+            border-radius: var(--border-radius);
+            transition: var(--transition);
+        }
+        
+        .message-item:hover {
+            background: #e2e6ea;
+        }
+        
+        .message-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--gradient-primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 20px;
+            flex-shrink: 0;
+        }
+        
+        .message-content {
+            flex: 1;
+        }
+        
+        .message-sender {
+            font-weight: 700;
+            margin-bottom: 5px;
+            color: var(--primary);
+        }
+        
+        .message-text {
+            margin-bottom: 10px;
+        }
+        
+        .message-audio {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 10px;
+        }
+        
+        .audio-player {
+            flex: 1;
+            height: 30px;
+            background: var(--gray-light);
+            border-radius: 15px;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .audio-progress {
+            height: 100%;
+            background: var(--gradient-primary);
+            width: 0%;
+            transition: width 0.1s linear;
+        }
+        
+        .play-audio-btn {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background: var(--primary);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .play-audio-btn:hover {
+            background: var(--primary-dark);
+            transform: scale(1.1);
+        }
+        
+        .achievements-showcase {
+            background: white;
+            border-radius: var(--border-radius-lg);
+            padding: 30px;
+            box-shadow: var(--shadow);
+            margin-bottom: 30px;
+        }
+        
+        .achievements-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+            gap: 20px;
+        }
+        
+        .achievement-badge-large {
+            width: 100px;
+            height: 100px;
+            margin: 0 auto;
+            background: var(--gradient-primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 30px;
+            position: relative;
+            transition: var(--transition);
+            cursor: pointer;
+        }
+        
+        .achievement-badge-large:hover {
+            transform: scale(1.1) rotate(5deg);
+        }
+        
+        .achievement-badge-large::before {
+            content: '';
+            position: absolute;
+            top: -5px;
+            left: -5px;
+            right: -5px;
+            bottom: -5px;
+            border-radius: 50%;
+            background: conic-gradient(transparent, var(--secondary), transparent);
+            animation: rotate 2s linear infinite;
+            z-index: -1;
+        }
+        
+        .achievement-badge-large i {
+            position: relative;
+            z-index: 1;
+        }
+        
+        .achievement-info {
+            text-align: center;
+            margin-top: 10px;
+        }
+        
+        .achievement-title {
+            font-weight: 700;
+            font-size: 0.9rem;
+            color: var(--primary);
+        }
+        
+        .achievement-date {
+            font-size: 0.8rem;
+            color: var(--gray);
+        }
+        
+        .back-to-team {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--primary);
+            font-weight: 700;
+            margin-bottom: 30px;
+            cursor: pointer;
+            transition: var(--transition);
+            width: fit-content;
+        }
+        
+        .back-to-team:hover {
+            color: var(--primary-dark);
+            transform: translateX(-5px);
+        }
+        
+        /* نظام الإشعارات */
+        .notification-container {
+            position: relative;
+        }
+        
+        .notification-icon {
+            position: relative;
+            cursor: pointer;
+        }
+        
+        .notification-badge {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background: var(--accent);
+            color: white;
+            border-radius: 50%;
+            width: 18px;
+            height: 18px;
+            font-size: 0.7rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 900;
+            animation: pulse 2s infinite;
+        }
+        
+        .notification-dropdown {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            width: 350px;
+            background: white;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow-xl);
+            z-index: 1000;
+            display: none;
+            margin-top: 10px;
+        }
+        
+        .notification-dropdown.active {
+            display: block;
+            animation: fadeInUp 0.3s ease-out;
+        }
+        
+        .notification-header {
+            padding: 15px 20px;
+            border-bottom: 1px solid var(--gray-light);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .notification-title {
+            font-weight: 700;
+            color: var(--primary);
+        }
+        
+        .notification-clear {
+            background: none;
+            border: none;
+            color: var(--gray);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .notification-clear:hover {
+            color: var(--primary);
+        }
+        
+        .notification-list {
+            max-height: 300px;
+            overflow-y: auto;
+        }
+        
+        .notification-item {
+            padding: 15px 20px;
+            border-bottom: 1px solid var(--gray-light);
+            display: flex;
+            gap: 15px;
+            transition: var(--transition);
+            cursor: pointer;
+        }
+        
+        .notification-item:hover {
+            background: var(--gray-light);
+        }
+        
+        .notification-item:last-child {
+            border-bottom: none;
+        }
+        
+        .notification-icon-small {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--gradient-primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 16px;
+            flex-shrink: 0;
+        }
+        
+        .notification-content {
+            flex: 1;
+        }
+        
+        .notification-text {
+            margin-bottom: 5px;
+            line-height: 1.4;
+        }
+        
+        .notification-time {
+            font-size: 0.8rem;
+            color: var(--gray);
+        }
+        
+        .notification-footer {
+            padding: 15px 20px;
+            border-top: 1px solid var(--gray-light);
+            text-align: center;
+        }
+        
+        .view-all-notifications {
+            color: var(--primary);
+            font-weight: 700;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+        
+        .view-all-notifications:hover {
+            color: var(--primary-dark);
+        }
+        
+        /* تحسينات إضافية */
+        .profile-tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+        
+        .profile-tab {
+            padding: 12px 25px;
+            background: var(--gray-light);
+            border-radius: 30px;
+            cursor: pointer;
+            transition: var(--transition);
+            font-weight: 600;
+            border: none;
+            font-family: 'Cairo', sans-serif;
+        }
+        
+        .profile-tab.active {
+            background: var(--gradient-primary);
+            color: white;
+            box-shadow: 0 5px 15px rgba(0, 51, 160, 0.4);
+        }
+        
+        .profile-tab:hover:not(.active) {
+            background: #dae0e5;
+        }
+        
+        .profile-tab-content {
+            display: none;
+        }
+        
+        .profile-tab-content.active {
+            display: block;
+            animation: fadeInUp 0.5s ease-out;
+        }
+        
+        /* تأثيرات صوتية */
+        @keyframes ding {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+            100% { transform: scale(1); }
+        }
+        
+        .notification-ding {
+            animation: ding 0.5s ease-out;
+        }
+        
+        /* تحسينات للوضع الداكن */
+        body.dark-mode .stats-chart,
+        body.dark-mode .personal-goals,
+        body.dark-mode .motivational-section,
+        body.dark-mode .achievements-showcase,
+        body.dark-mode .notification-dropdown {
+            background: #1e1e1e;
+            color: #e0e0e0;
+        }
+        
+        body.dark-mode .goal-item {
+            border-bottom-color: #333;
+        }
+        
+        body.dark-mode .message-item {
+            background: #2d2d2d;
+        }
+        
+        body.dark-mode .message-item:hover {
+            background: #3d3d3d;
+        }
+        
+        body.dark-mode .audio-player {
+            background: #2d2d2d;
+        }
+        
+    </style>
+</head>
+<body>
+    <!-- شريط التقدم -->
+    <div class="progress-bar"></div>
+
+    <!-- زر العودة للأعلى -->
+    <div class="back-to-top">
+        <i class="fas fa-arrow-up"></i>
+    </div>
+
+    <!-- زر تبديل الوضع -->
+    <div class="theme-toggle">
+        <i class="fas fa-moon"></i>
+    </div>
+
+    <!-- مؤثرات الكونفيتي -->
+    <div id="confetti-container"></div>
+
+    <!-- الأشكال العائمة -->
+    
+        <div class="floating-shape"></div>
+        <div class="floating-shape"></div>
+        <div class="floating-shape"></div>
+        <div class="floating-shape"></div>
+    </div>
+
+    <!-- مشغل الفيديو -->
+    <div class="video-player-modal" id="videoPlayerModal">
+        <div class="video-player-container">
+            <div class="video-player-header">
+                <div class="video-player-title" id="videoPlayerTitle">فيديو تدريبي</div>
+                <button class="video-player-close" id="videoPlayerClose">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="video-player-content">
+                <video class="video-player" id="videoPlayer" controls>
+                    <source src="" type="video/mp4">
+                    متصفحك لا يدعم تشغيل الفيديو.
+                </video>
+            </div>
+            <div class="video-player-controls">
+                <div class="video-controls-left">
+                    <button class="video-control-btn" id="playPauseBtn">
+                        <i class="fas fa-play"></i>
+                    </button>
+                    <button class="video-control-btn" id="muteBtn">
+                        <i class="fas fa-volume-up"></i>
+                    </button>
+                    <div class="video-time" id="currentTime">0:00</div>
+                </div>
+                <div class="video-progress-bar" id="progressBar">
+                    <div class="video-progress" id="videoProgress"></div>
+                </div>
+                <div class="video-controls-right">
+                    <div class="video-time" id="durationTime">0:00</div>
+                    <button class="video-control-btn" id="fullscreenBtn">
+                        <i class="fas fa-expand"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- واجهة تسجيل الدخول -->
+    <div id="loginPage" class="login-container">
+        <div class="login-box floating">
+            <div class="login-logo">
+                <div class="logo-icon">
+                    <i class="fas fa-futbol"></i>
+                </div>
+                <h1>Empoli FC</h1>
+                <p>2025 - 2024</p>
+            </div>
+            
+            <div class="message" id="message"></div>
+            
+            <form class="login-form" id="loginForm">
+                <div class="input-group">
+                    <input type="text" id="username" placeholder="Username" required>
+                    <i class="fas fa-user"></i>
+                </div>
+                
+                <div class="input-group">
+                    <input type="password" id="password" placeholder="Password" required>
+                    <i class="fas fa-lock"></i>
+                </div>
+                
+                <button type="submit" class="login-btn pulse">Login</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- الموقع الرئيسي (مخفي حتى تسجيل الدخول) -->
+    <div id="mainSite" style="display: none;">
+        <!-- الهيدر -->
+        <header id="mainHeader">
+            <div class="container">
+                <div class="header-content">
+                    <div class="logo">
+                        <div class="logo-icon">
+                            <i class="fas fa-futbol"></i>
+                        </div>
+                        <h1>Empoli FC</h1>
+                    </div>
+                    
+                    <nav>
+                        <ul>
+                            <li><a href="#" class="active"><i class="fas fa-home"></i> الرئيسية</a></li>
+                            <li><a href="#"><i class="fas fa-users"></i> اللاعبين</a></li>
+                            <li><a href="#"><i class="fas fa-video"></i> الفيديوهات</a></li>
+                            <li><a href="#"><i class="fas fa-newspaper"></i> الأخبار</a></li>
+                            <li><a href="#"><i class="fas fa-trophy"></i> الإنجازات</a></li>
+                            <li><a href="#"><i class="fas fa-calendar-alt"></i> المباريات</a></li>
+                        </ul>
+                    </nav>
+                    
+                    <div class="user-info">
+                        <div class="user-avatar" id="userAvatar"></div>
+                        <span class="user-name" id="userName"></span>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- قسم البطل -->
+        <section class="hero-section">
+            <div class="container">
+                <div class="hero-content">
+                    <h1 class="hero-title">نظام إمبولي التدريبي المتكامل</h1>
+                    <p class="hero-subtitle">أداة متطورة لتحليل وتطوير أداء الفريق واللاعبين</p>
+                    <div class="hero-buttons">
+                        <button class="hero-btn hero-btn-primary">
+                            <i class="fas fa-play-circle"></i> مشاهدة الفيديوهات
+                        </button>
+                        <button class="hero-btn hero-btn-outline">
+                            <i class="fas fa-chart-line"></i> عرض الإحصائيات
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- المحتوى الرئيسي -->
+        <main class="main-content">
+            <div class="container">
+                <!-- قسم المميزات البارزة -->
+                <div class="feature-highlight fade-in-up">
+                    <div class="feature-image">
+                        <i class="fas fa-chart-bar"></i>
+                    </div>
+                    <div class="feature-content">
+                        <h2 class="feature-title">تحليلات متقدمة للأداء</h2>
+                        <p class="feature-description">نظام تحليل متكامل يوفر رؤى عميقة حول أداء اللاعبين والفريق باستخدام أحدث تقنيات الذكاء الاصطناعي وتحليل البيانات.</p>
+                        <ul class="feature-list">
+                            <li><i class="fas fa-check"></i> تحليل أداء اللاعبين في الوقت الفعلي</li>
+                            <li><i class="fas fa-check"></i> مقارنات إحصائية مفصلة</li>
+                            <li><i class="fas fa-check"></i> توقعات أداء مبنية على البيانات</li>
+                            <li><i class="fas fa-check"></i> تقارير أداء قابلة للتخصيص</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="feature-highlight fade-in-up">
+                    <div class="feature-image">
+                        <i class="fas fa-video"></i>
+                    </div>
+                    <div class="feature-content">
+                        <h2 class="feature-title">مكتبة فيديوهات تدريبية شاملة</h2>
+                        <p class="feature-description">مجموعة واسعة من الفيديوهات التدريبية المصنفة والمفهرسة لتسهيل الوصول إلى المحتوى المناسب لكل لاعب وفئة تدريبية.</p>
+                        <ul class="feature-list">
+                            <li><i class="fas fa-check"></i> فيديوهات تدريبية مصنفة حسب المهارة</li>
+                            <li><i class="fas fa-check"></i> تحليلات فيديو متقدمة</li>
+                            <li><i class="fas fa-check"></i> مقارنات أداء بصرية</li>
+                            <li><i class="fas fa-check"></i> مكتبة قابلة للبحث والتصفية</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <h1 class="page-title fade-in-up"><i class="fas fa-tachometer-alt"></i> لوحة التحكم</h1>
+                
+                <!-- النص المتحرك -->
+                <div class="typing-container fade-in-up">
+                    <div class="typing-text" id="typingText"></div>
+                    <div class="typing-subtext">مرحباً بك في نظام إمبولي التدريبي المتكامل</div>
+                </div>
+                
+                <!-- الساعة المتحركة -->
+                <div class="clock-container fade-in-up">
+                    <div class="clock-time" id="clockTime">00:00:00</div>
+                    <div class="clock-date" id="clockDate">الاثنين، 1 يناير 2023</div>
+                </div>
+                
+                <!-- إحصائيات سريعة -->
+                <div class="stats-grid">
+                    <div class="stat-card interactive-card hover-lift fade-in-up">
+                        <div class="stat-icon blue">
+                            <i class="fas fa-video"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>56</h3>
+                            <p>فيديو تدريبي</p>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card interactive-card hover-lift fade-in-up">
+                        <div class="stat-icon green">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>32</h3>
+                            <p>لاعب نشط</p>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card interactive-card hover-lift fade-in-up">
+                        <div class="stat-icon orange">
+                            <i class="fas fa-calendar-check"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>24</h3>
+                            <p>تدريب هذا الشهر</p>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card interactive-card hover-lift fade-in-up">
+                        <div class="stat-icon purple">
+                            <i class="fas fa-trophy"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>9</h3>
+                            <p>مباريات قادمة</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- قسم المباريات القادمة -->
+                <div class="section-header fade-in-up">
+                    <h2 class="section-title"><i class="fas fa-futbol"></i> المباريات القادمة</h2>
+                    <div class="section-controls">
+                        <button class="btn btn-outline" id="viewAllMatches"><i class="fas fa-list"></i> عرض الكل</button>
+                    </div>
+                </div>
+                <div class="matches-section interactive-card fade-in-up">
+                    <div class="matches-grid" id="matchesGrid">
+                        <!-- سيتم إضافة المباريات ديناميكياً -->
+                    </div>
+                </div>
+                
+                <!-- قسم الأخبار -->
+                <div class="section-header fade-in-up">
+                    <h2 class="section-title"><i class="fas fa-newspaper"></i> آخر الأخبار</h2>
+                    <div class="section-controls">
+                        <button class="btn btn-outline" id="refreshNews"><i class="fas fa-sync-alt"></i> تحديث</button>
+                    </div>
+                </div>
+                <div class="news-section interactive-card fade-in-up">
+                    <div class="news-filters">
+                        <button class="news-filter active" data-category="all">الكل</button>
+                        <button class="news-filter" data-category="matches">المباريات</button>
+                        <button class="news-filter" data-category="transfers">الانتقالات</button>
+                        <button class="news-filter" data-category="training">التدريبات</button>
+                        <button class="news-filter" data-category="injuries">الإصابات</button>
+                    </div>
+                    <div class="news-grid" id="newsGrid">
+                        <!-- سيتم إضافة الأخبار ديناميكياً -->
+                    </div>
+                </div>
+                
+                <!-- قسم التحديات -->
+                <div class="section-header fade-in-up">
+                    <h2 class="section-title"><i class="fas fa-flag"></i> تحديات الفريق</h2>
+                </div>
+                <div class="challenges-section interactive-card fade-in-up">
+                    <div class="challenges-grid" id="challengesGrid">
+                        <!-- سيتم إضافة التحديات ديناميكياً -->
+                    </div>
+                </div>
+                
+                <!-- قسم الإنجازات -->
+                <div class="section-header fade-in-up">
+                    <h2 class="section-title"><i class="fas fa-trophy"></i> إنجازات الفريق</h2>
+                </div>
+                <div class="achievements-section interactive-card fade-in-up">
+                    <div class="achievements-grid" id="achievementsGrid">
+                        <!-- سيتم إضافة الإنجازات ديناميكياً -->
+                    </div>
+                </div>
+                
+                <!-- الحنكشات الإضافية -->
+                <div class="section-header fade-in-up">
+                    <h2 class="section-title"><i class="fas fa-magic"></i> مميزات إضافية</h2>
+                </div>
+                <div class="fun-features">
+                    <div class="fun-card interactive-card hover-lift">
+                        <div class="fun-icon">
+                            <i class="fas fa-bolt"></i>
+                        </div>
+                        <h3>أسرع من البرق</h3>
+                        <p>تصميم سريع الاستجابة مع تحميل فائق السرعة وتجربة مستخدم مذهلة</p>
+                    </div>
+                    
+                    <div class="fun-card interactive-card hover-lift">
+                        <div class="fun-icon">
+                            <i class="fas fa-shield-alt"></i>
+                        </div>
+                        <h3>حماية متقدمة</h3>
+                        <p>نظام أمان متطور يحمي بياناتك مع تشفير متقدم لجميع المعلومات</p>
+                    </div>
+                    
+                    <div class="fun-card interactive-card hover-lift">
+                        <div class="fun-icon">
+                            <i class="fas fa-rocket"></i>
+                        </div>
+                        <h3>أداء فائق</h3>
+                        <p>أداء مذهل مع تقنيات متطورة تضمن تجربة سلسة بدون أي تأخير</p>
+                    </div>
+
+                    <div class="fun-card interactive-card hover-lift">
+                        <div class="fun-icon">
+                            <i class="fas fa-gamepad"></i>
+                        </div>
+                        <h3>وضع الألعاب</h3>
+                        <p>تفعيل وضع الألعاب لتحسين الأداء وتجربة أكثر تفاعلية</p>
+                        <button class="btn btn-primary" id="gameModeBtn" style="margin-top: 15px; width: 100%;">تفعيل وضع الألعاب</button>
+                    </div>
+                </div>
+                
+                <!-- قسم اللاعبين -->
+                <div class="section-header fade-in-up">
+                    <h2 class="section-title"><i class="fas fa-users"></i> اللاعبين</h2>
+                    <div class="section-controls">
+                        <button class="btn btn-outline"><i class="fas fa-filter"></i> تصفية</button>
+                        <button class="btn btn-primary"><i class="fas fa-plus"></i> إضافة لاعب</button>
+                    </div>
+                </div>
+                <div class="players-grid">
+                    <!-- اللاعب 1 - الكابتن -->
+                    <div class="player-card interactive-card hover-lift fade-in-up">
+                        <div class="player-header">
+                            <div class="player-avatar">
+                                <i class="fas fa-user"></i>
+                            </div>
+                            <div class="player-info">
+                                <h3>Black Ninja</h3>
+                                <p class="player-role">حارس مرمي + خط وسط</p>
+                                <span class="captain-badge">الكابتن</span>
+                            </div>
+                        </div>
+                        <div class="player-details">
+                            <p>قائد الفريق ومدافع متمرس يتمتع بخبرة كبيرة. يتميز بقدراته الدفاعية الممتازة والقيادة القوية. لديه قدرة فائقة على تنظيم خط الوسط وقراءة اللعبة.</p>
+                            <div class="player-stats">
+                                <div class="stat">
+                                    <div class="stat-value">8</div>
+                                    <div class="stat-label">Goals</div>
+                                </div>
+                                <div class="stat">
+                                    <div class="stat-value">76%</div>
+                                    <div class="stat-label">Safes</div>
+                                </div>
+                                <div class="stat">
+                                    <div class="stat-value">90%</div>
+                                    <div class="stat-label">Assissts</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- اللاعب 2 -->
+                    <div class="player-card interactive-card hover-lift fade-in-up">
+                        <div class="player-header">
+                            <div class="player-avatar">
+                                <i class="fas fa-user"></i>
+                            </div>
+                            <div class="player-info">
+                                <h3>Yacin</h3>
+                                <p class="player-role">خط وسط + مهاجم</p>
+                            </div>
+                        </div>
+                        <div class="player-details">
+                            <p>مهاجم سريع وماهر في التسجيل. يتمتع بقدرة تهديفية عالية ومهارات فردية متميزة. يعتبر من أفضل المهاجمين في الدوري من حيث نسبة التسديدات على المرمى.</p>
+                            <div class="player-stats">
+                                <div class="stat">
+                                    <div class="stat-value">8</div>
+                                    <div class="stat-label">Goals</div>
+                                </div>
+                                <div class="stat">
+                                    <div class="stat-value">76%</div>
+                                    <div class="stat-label">Safes</div>
+                                </div>
+                                <div class="stat">
+                                    <div class="stat-value">90%</div>
+                                    <div class="stat-label">Assissts</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- اللاعب 3 -->
+                    <div class="player-card interactive-card hover-lift fade-in-up">
+                        <div class="player-header">
+                            <div class="player-avatar">
+                                <i class="fas fa-user"></i>
+                            </div>
+                            <div class="player-info">
+                                <h3>Shadow</h3>
+                                <p class="player-role">خط وسط + دفاع</p>
+                            </div>
+                        </div>
+                        <div class="player-details">
+                            <p>لاعب وسيط مبدع وصانع ألعاب رئيسي. يتمتع برؤية ممتازة للملعب وقدرة على توزيع الكرة بدقة. يعتبر العقل المدبر للفريق والمحرك الرئيسي للهجمات.</p>
+                            <div class="player-stats">
+                                <div class="stat">
+                                    <div class="stat-value">8</div>
+                                    <div class="stat-label">Goals</div>
+                                </div>
+                                <div class="stat">
+                                    <div class="stat-value">76%</div>
+                                    <div class="stat-label">Safes</div>
+                                </div>
+                                <div class="stat">
+                                    <div class="stat-value">90%</div>
+                                    <div class="stat-label">Assissts</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- اللاعب 4 -->
+                    <div class="player-card interactive-card hover-lift fade-in-up">
+                        <div class="player-header">
+                            <div class="player-avatar">
+                                <i class="fas fa-user"></i>
+                            </div>
+                            <div class="player-info">
+                                <h3>Tahir</h3>
+                                <p class="player-role">خط وسط دفاع</p>
+                            </div>
+                        </div>
+                        <div class="player-details">
+                            <p>خط وسط رائع هو من يصنع اللعب في منتصف الملعب انه متألق في اللعب يحاول ان يجعل فريقه في احسن صوره</p>
+                            <div class="player-stats">
+                                <div class="stat">
+                                    <div class="stat-value">8</div>
+                                    <div class="stat-label">Goals</div>
+                                </div>
+                                <div class="stat">
+                                    <div class="stat-value">76%</div>
+                                    <div class="stat-label">Safes</div>
+                                </div>
+                                <div class="stat">
+                                    <div class="stat-value">90%</div>
+                                    <div class="stat-label">Assissts</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- قسم فيديوهات اللاعبين -->
+                <div class="section-header fade-in-up">
+                    <h2 class="section-title"><i class="fas fa-video"></i> فيديوهات اللاعبين</h2>
+                </div>
+                <div class="player-videos-section interactive-card fade-in-up">
+                    <div class="player-videos-tabs">
+                        <button class="player-video-tab active" data-player="1">Black Ninja</button>
+                        <button class="player-video-tab" data-player="2">Yacin</button>
+                        <button class="player-video-tab" data-player="3">Shadow</button>
+                        <button class="player-video-tab" data-player="4">Tahir</button>
+                    </div>
+                    
+                    <!-- فيديوهات اللاعب 1 -->
+                    <div class="player-videos-content active" id="player-videos-1">
+                        <div class="player-videos-grid">
+                            <div class="video-card interactive-card hover-lift" data-video-id="1">
+                                <div class="video-thumbnail">
+                                    <div class="play-icon">
+                                        <i class="fas fa-play"></i>
+                                    </div>
+                                    <div class="video-duration">15:30</div>
+                                </div>
+                                <div class="video-info">
+                                    <h3>تدريبات الدفاع الفردي</h3>
+                                    <p>تمارين متخصصة لتحسين مهارات الدفاع الفردي والمرونة في التعامل مع المهاجمين.</p>
+                                    <div class="video-meta">
+                                        <span><i class="far fa-calendar"></i> 15 أكتوبر 2023</span>
+                                        <span><i class="far fa-eye"></i> 87 مشاهدة</span>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="video-card interactive-card hover-lift" data-video-id="2">
+                                <div class="video-thumbnail">
+                                    <div class="play-icon">
+                                        <i class="fas fa-play"></i>
+                                    </div>
+                                    <div class="video-duration">22:45</div>
+                                </div>
+                                <div class="video-info">
+                                    <h3>تحليل أداء المباراة الأخيرة</h3>
+                                    <p>تحليل مفصل لأداء أندريا في المباراة الأخيرة مع نقاط القوة والضعف.</p>
+                                    <div class="video-meta">
+                                        <span><i class="far fa-calendar"></i> 12 أكتوبر 2023</span>
+                                        <span><i class="far fa-eye"></i> 64 مشاهدة</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- فيديوهات اللاعب 2 -->
+                    <div class="player-videos-content" id="player-videos-2">
+                        <div class="player-videos-grid">
+                            <div class="video-card interactive-card hover-lift" data-video-id="3">
+                                <div class="video-thumbnail">
+                                    <div class="play-icon">
+                                        <i class="fas fa-play"></i>
+                                    </div>
+                                    <div class="video-duration">18:20</div>
+                                </div>
+                                <div class="video-info">
+                                    <h3>تمارين التسديد المتقدمة</h3>
+                                    <p>تمارين متخصصة لتحسين دقة وقوة التسديد من مختلف المسافات والزوايا.</p>
+                                    <div class="video-meta">
+                                        <span><i class="far fa-calendar"></i> 14 أكتوبر 2023</span>
+                                        <span><i class="far fa-eye"></i> 92 مشاهدة</span>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="video-card interactive-card hover-lift" data-video-id="4">
+                                <div class="video-thumbnail">
+                                    <div class="play-icon">
+                                        <i class="fas fa-play"></i>
+                                    </div>
+                                    <div class="video-duration">25:10</div>
+                                </div>
+                                <div class="video-info">
+                                    <h3>تكتيكات الهجوم الجماعي</h3>
+                                    <p>تحليل وتدريبات للهجمات الجماعية والتنسيق مع زملاء الفريق في المنطقة الهجومية.</p>
+                                    <div class="video-meta">
+                                        <span><i class="far fa-calendar"></i> 10 أكتوبر 2023</span>
+                                        <span><i class="far fa-eye"></i> 78 مشاهدة</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- فيديوهات اللاعب 3 -->
+                    <div class="player-videos-content" id="player-videos-3">
+                        <div class="player-videos-grid">
+                            <div class="video-card interactive-card hover-lift" data-video-id="5">
+                                <div class="video-thumbnail">
+                                    <div class="play-icon">
+                                        <i class="fas fa-play"></i>
+                                    </div>
+                                    <div class="video-duration">20:15</div>
+                                </div>
+                                <div class="video-info">
+                                    <h3>تمريرات طويلة متقدمة</h3>
+                                    <p>تمارين متخصصة لتحسين دقة التمريرات الطويلة والتحكم في قوة واتجاه الكرة.</p>
+                                    <div class="video-meta">
+                                        <span><i class="far fa-calendar"></i> 16 أكتوبر 2023</span>
+                                        <span><i class="far fa-eye"></i> 71 مشاهدة</span>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="video-card interactive-card hover-lift" data-video-id="6">
+                                <div class="video-thumbnail">
+                                    <div class="play-icon">
+                                        <i class="fas fa-play"></i>
+                                    </div>
+                                    <div class="video-duration">17:40</div>
+                                </div>
+                                <div class="video-info">
+                                    <h3>الرؤية التكتيكية للملعب</h3>
+                                    <p>تدريبات لتحسين الرؤية التكتيكية واتخاذ القرارات السريعة خلال المباريات.</p>
+                                    <div class="video-meta">
+                                        <span><i class="far fa-calendar"></i> 11 أكتوبر 2023</span>
+                                        <span><i class="far fa-eye"></i> 83 مشاهدة</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- فيديوهات اللاعب 4 -->
+                    <div class="player-videos-content" id="player-videos-4">
+                        <div class="player-videos-grid">
+                            <div class="video-card interactive-card hover-lift" data-video-id="7">
+                                <div class="video-thumbnail">
+                                    <div class="play-icon">
+                                        <i class="fas fa-play"></i>
+                                    </div>
+                                    <div class="video-duration">28:30</div>
+                                </div>
+                                <div class="video-info">
+                                    <h3>تدريبات التصدي للركلات الترجيحية</h3>
+                                    <p>تمارين متخصصة لتحسين مهارات التصدي للركلات الترجيحية والركلات الحرة.</p>
+                                    <div class="video-meta">
+                                        <span><i class="far fa-calendar"></i> 13 أكتوبر 2023</span>
+                                        <span><i class="far fa-eye"></i> 59 مشاهدة</span>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="video-card interactive-card hover-lift" data-video-id="8">
+                                <div class="video-thumbnail">
+                                    <div class="play-icon">
+                                        <i class="fas fa-play"></i>
+                                    </div>
+                                    <div class="video-duration">19:25</div>
+                                </div>
+                                <div class="video-info">
+                                    <h3>التوقيت الصحيح للخروج</h3>
+                                    <p>تحليل وتدريبات لتحسين توقيت الخروج من المرمى والتعامل مع الكرات العالية.</p>
+                                    <div class="video-meta">
+                                        <span><i class="far fa-calendar"></i> 9 أكتوبر 2023</span>
+                                        <span><i class="far fa-eye"></i> 67 مشاهدة</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- قسم مساعد الفريق -->
+                <div class="section-header fade-in-up">
+                    <h2 class="section-title"><i class="fas fa-hands-helping"></i> مساعد الفريق</h2>
+                </div>
+                <div class="assistant-section interactive-card hover-lift fade-in-up">
+                    <div class="assistant-avatar">
+                        <i class="fas fa-user-tie"></i>
+                    </div>
+                    <div class="assistant-info">
+                        <h2>Ahmed Tamer</h2>
+                        <p class="assistant-role">مساعد الفريق وصانع الموقع</p>
+                        <p>مساعد مدرب الفريق وخبير في تحليل الأداء، يتمتع بخبرة تزيد عن 1 سنوات في مجال التدريب وتحليل البيانات الرياضية. قام بتصميم وتطوير هذا الموقع الإلكتروني المتقدم لتوثيق الفيديوهات التدريبية ومتابعة تطور الفريق بشكل احترافي. يتميز بقدرته على تحليل أداء اللاعبين وتقديم تقارير مفصلة تساعد في تطوير أداء الفريق.</p>
+                    </div>
+                </div>
+            </div>
+        </main>
+        <!-- قسم جديد: صفحة اللاعب الشخصية -->
+    
+        <!-- الفوتر -->
+        <footer>
+            <div class="container">
+                <div class="footer-content">
+                    <div class="footer-about">
+                        <div class="footer-logo">
+                            <div class="logo-icon">
+                                <i class="fas fa-futbol"></i>
+                            </div>
+                            <h2>Empoli FC</h2>
+                        </div>
+                        <p>نادي إمبولي هو نادي كرة قدم إيطالي محترف يقع في إمبولي، توسكانا. تأسس النادي في عام 1920 ويلعب حالياً في الدوري الإيطالي. يتميز النادي بأكاديميته القوية التي تخرج العديد من اللاعبين الموهوبين.</p>
+                        <div class="social-links">
+                            <a href="#"><i class="fab fa-facebook-f"></i></a>
+                            <a href="#"><i class="fab fa-twitter"></i></a>
+                            <a href="#"><i class="fab fa-instagram"></i></a>
+                            <a href="#"><i class="fab fa-youtube"></i></a>
+                            <a href="#"><i class="fab fa-tiktok"></i></a>
+                        </div>
+                    </div>
+                    
+                    <div class="footer-links">
+                        <h3>روابط سريعة</h3>
+                        <ul>
+                            <li><a href="#"><i class="fas fa-chevron-left"></i> الرئيسية</a></li>
+                            <li><a href="#"><i class="fas fa-chevron-left"></i> الفريق الأول</a></li>
+                            <li><a href="#"><i class="fas fa-chevron-left"></i> الفيديوهات التدريبية</a></li>
+                            <li><a href="#"><i class="fas fa-chevron-left"></i> الجدول والنتائج</a></li>
+                            <li><a href="#"><i class="fas fa-chevron-left"></i> الأخبار</a></li>
+                        </ul>
+                    </div>
+                    
+                    <div class="footer-links">
+                        <h3>الأقسام</h3>
+                        <ul>
+                            <li><a href="#"><i class="fas fa-chevron-left"></i> أكاديمية الشباب</a></li>
+                            <li><a href="#"><i class="fas fa-chevron-left"></i> إدارة النادي</a></li>
+                            <li><a href="#"><i class="fas fa-chevron-left"></i> المتجر الرسمي</a></li>
+                            <li><a href="#"><i class="fas fa-chevron-left"></i> التذاكر</a></li>
+                            <li><a href="#"><i class="fas fa-chevron-left"></i> الشركاء</a></li>
+                        </ul>
+                    </div>
+                    
+                    <div class="footer-contact">
+                        <h3>اتصل بنا</h3>
+                        <div class="contact-info">
+                            <div class="contact-item">
+                                <div class="contact-icon">
+                                    <i class="fas fa-map-marker-alt"></i>
+                                </div>
+                                <div class="contact-details">
+                                    <p>إمبولي، توسكانا، إيطاليا</p>
+                                </div>
+                            </div>
+                            <div class="contact-item">
+                                <div class="contact-icon">
+                                    <i class="fas fa-phone"></i>
+                                </div>
+                                <div class="contact-details">
+                                    <p>+39 0571 123456</p>
+                                </div>
+                            </div>
+                            <div class="contact-item">
+                                <div class="contact-icon">
+                                    <i class="fas fa-envelope"></i>
+                                </div>
+                                <div class="contact-details">
+                                    <p>info@empolifc.com</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="copyright">
+                    <p>جميع الحقوق محفوظة &copy; 2023 نادي إمبولي. تم التطوير بواسطة ماركو روسي</p>
+                </div>
+            </div>
+        </footer>
+    </div>
+    <!-- تحديث الهيدر لإضافة نظام الإشعارات -->
+    
+    <div id="playerProfilePage" class="player-profile-page">
+        <header id="mainHeader">
+            <div class="container">
+                <div class="header-content">
+                    <div class="logo">
+                        <div class="logo-icon">
+                            <i class="fas fa-futbol"></i>
+                        </div>
+                        <h1>Empoli FC</h1>
+                    </div>
+                    
+                    <nav>
+                        <ul>
+                            <li><a href="#" class="active"><i class="fas fa-home"></i> الرئيسية</a></li>
+                            <li><a href="#"><i class="fas fa-users"></i> اللاعبين</a></li>
+                            <li><a href="#"><i class="fas fa-video"></i> الفيديوهات</a></li>
+                            <li><a href="#"><i class="fas fa-newspaper"></i> الأخبار</a></li>
+                            <li><a href="#"><i class="fas fa-trophy"></i> الإنجازات</a></li>
+                            <li><a href="#"><i class="fas fa-calendar-alt"></i> المباريات</a></li>
+                        </ul>
+                    </nav>
+                    
+                    <div class="user-info">
+                        <div class="notification-container">
+                            <div class="notification-icon" id="notificationIcon">
+                                <i class="fas fa-bell"></i>
+                                <span class="notification-badge" id="notificationBadge">3</span>
+                            </div>
+                            <div class="notification-dropdown" id="notificationDropdown">
+                                <div class="notification-header">
+                                    <div class="notification-title">الإشعارات</div>
+                                    <button class="notification-clear" id="clearNotifications">مسح الكل</button>
+                                </div>
+                                <div class="notification-list" id="notificationList">
+                                    <div class="notification-item">
+                                        <div class="notification-icon-small">
+                                            <i class="fas fa-trophy"></i>
+                                        </div>
+                                        <div class="notification-content">
+                                            <div class="notification-text">تهانينا! لقد أكملت تحدي اللياقة البدنية بنجاح</div>
+                                            <div class="notification-time">منذ 5 دقائق</div>
+                                        </div>
+                                    </div>
+                                    <div class="notification-item">
+                                        <div class="notification-icon-small">
+                                            <i class="fas fa-calendar"></i>
+                                        </div>
+                                        <div class="notification-content">
+                                            <div class="notification-text">تذكير: لديك تدريب غداً في الساعة 10:00 صباحاً</div>
+                                            <div class="notification-time">منذ ساعة</div>
+                                        </div>
+                                    </div>
+                                    <div class="notification-item">
+                                        <div class="notification-icon-small">
+                                            <i class="fas fa-video"></i>
+                                        </div>
+                                        <div class="notification-content">
+                                            <div class="notification-text">تم رفع فيديو تحليلي جديد لأدائك في المباراة الأخيرة</div>
+                                            <div class="notification-time">منذ 3 ساعات</div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="notification-footer">
+                                    <a href="#" class="view-all-notifications">عرض جميع الإشعارات</a>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="user-avatar" id="userAvatar">S</div>
+                        <span class="user-name" id="userName">Shadow</span>
+                    </div>
+                </div>
+            </div>
+        </header>
+        <div class="profile-header">
+            <div class="container">
+                <div class="profile-avatar">
+                    <i class="fas fa-user"></i>
+                </div>
+                <div class="profile-info">
+                    <h1 class="profile-name" id="profilePlayerName">أندريا بيانشيتي</h1>
+                    <p class="profile-role" id="profilePlayerRole">مدافع - الكابتن</p>
+                    <div class="profile-stats">
+                        <div class="profile-stat">
+                            <div class="profile-stat-value">24</div>
+                            <div class="profile-stat-label">مباراة</div>
+                        </div>
+                        <div class="profile-stat">
+                            <div class="profile-stat-value">87%</div>
+                            <div class="profile-stat-label">دقة التمرير</div>
+                        </div>
+                        <div class="profile-stat">
+                            <div class="profile-stat-value">92%</div>
+                            <div class="profile-stat-label">اللياقة</div>
+                        </div>
+                        <div class="profile-stat">
+                            <div class="profile-stat-value">14</div>
+                            <div class="profile-stat-label">تحدي مكتمل</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="profile-content">
+            <div class="container">
+                <div class="back-to-team" id="backToTeam">
+                    <i class="fas fa-arrow-right"></i>
+                    <span>العودة للفريق</span>
+                </div>
+                
+                <div class="profile-tabs">
+                    <button class="profile-tab active" data-tab="stats">الإحصائيات</button>
+                    <button class="profile-tab" data-tab="goals">الأهداف</button>
+                    <button class="profile-tab" data-tab="messages">الرسائل</button>
+                    <button class="profile-tab" data-tab="achievements">الإنجازات</button>
+                </div>
+                
+                <div class="profile-tab-content active" id="tab-stats">
+                    <div class="stats-chart">
+                        <h3><i class="fas fa-chart-line"></i> تطور الأداء</h3>
+                        <div class="chart-container">
+                            <canvas id="performanceChart"></canvas>
+                        </div>
+                    </div>
+                    
+                    <div class="stats-grid">
+                        <div class="stat-card interactive-card hover-lift">
+                            <div class="stat-icon blue">
+                                <i class="fas fa-running"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3>12.5</h3>
+                                <p>كم/ساعة (متوسط سرعة)</p>
+                            </div>
+                        </div>
+                        
+                        <div class="stat-card interactive-card hover-lift">
+                            <div class="stat-icon green">
+                                <i class="fas fa-shoe-prints"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3>10.2</h3>
+                                <p>كم (المسافة المقطوعة)</p>
+                            </div>
+                        </div>
+                        
+                        <div class="stat-card interactive-card hover-lift">
+                            <div class="stat-icon orange">
+                                <i class="fas fa-heartbeat"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3>165</h3>
+                                <p>نبضة/دقيقة (متوسط)</p>
+                            </div>
+                        </div>
+                        
+                        <div class="stat-card interactive-card hover-lift">
+                            <div class="stat-icon purple">
+                                <i class="fas fa-fire"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3>1,250</h3>
+                                <p>سعرة حرارية (محروقة)</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="profile-tab-content" id="tab-goals">
+                    <div class="personal-goals">
+                        <h3><i class="fas fa-bullseye"></i> الأهداف الشخصية</h3>
+                        <div class="goal-list">
+                            <div class="goal-item">
+                                <div class="goal-checkbox checked"></div>
+                                <div class="goal-info">
+                                    <div class="goal-title">تحسين دقة التمرير إلى 90%</div>
+                                    <div class="goal-description">زيادة دقة التمريرات الطويلة والقصيرة</div>
+                                    <div class="goal-progress">
+                                        <div class="goal-progress-fill" style="width: 100%"></div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="goal-item">
+                                <div class="goal-checkbox"></div>
+                                <div class="goal-info">
+                                    <div class="goal-title">تحسين اللياقة البدنية</div>
+                                    <div class="goal-description">زيادة القدرة على التحمل للعب 90 دقيقة كاملة</div>
+                                    <div class="goal-progress">
+                                        <div class="goal-progress-fill" style="width: 85%"></div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="goal-item">
+                                <div class="goal-checkbox"></div>
+                                <div class="goal-info">
+                                    <div class="goal-title">تحسين التسديد من خارج المنطقة</div>
+                                    <div class="goal-description">زيادة دقة التسديد من مسافات بعيدة</div>
+                                    <div class="goal-progress">
+                                        <div class="goal-progress-fill" style="width: 60%"></div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="goal-item">
+                                <div class="goal-checkbox"></div>
+                                <div class="goal-info">
+                                    <div class="goal-title">تحسين مهارات القيادة</div>
+                                    <div class="goal-description">تعزيز القدرة على قيادة الفريق خلال المباريات</div>
+                                    <div class="goal-progress">
+                                        <div class="goal-progress-fill" style="width: 75%"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="profile-tab-content" id="tab-messages">
+                    <div class="motivational-section">
+                        <h3><i class="fas fa-comments"></i> الرسائل التحفيزية</h3>
+                        <div class="motivational-messages">
+                            <div class="message-item">
+                                <div class="message-avatar">
+                                    <i class="fas fa-user-tie"></i>
+                                </div>
+                                <div class="message-content">
+                                    <div class="message-sender">ماركو روسي (مساعد المدرب)</div>
+                                    <div class="message-text">أدائك في المباراة الأخيرة كان مذهلاً! استمر في هذا المستوى الرائع.</div>
+                                    <div class="message-audio">
+                                        <button class="play-audio-btn">
+                                            <i class="fas fa-play"></i>
+                                        </button>
+                                        <div class="audio-player">
+                                            <div class="audio-progress" style="width: 0%"></div>
+                                        </div>
+                                        <span>1:25</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="message-item">
+                                <div class="message-avatar">
+                                    <i class="fas fa-user-tie"></i>
+                                </div>
+                                <div class="message-content">
+                                    <div class="message-sender">باولو زانيتي (المدرب الرئيسي)</div>
+                                    <div class="message-text">لقد لاحظت تحسناً ملحوظاً في قدرتك على قراءة اللعبة. هذا رائع!</div>
+                                    <div class="message-audio">
+                                        <button class="play-audio-btn">
+                                            <i class="fas fa-play"></i>
+                                        </button>
+                                        <div class="audio-player">
+                                            <div class="audio-progress" style="width: 0%"></div>
+                                        </div>
+                                        <span>0:45</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="message-item">
+                                <div class="message-avatar">
+                                    <i class="fas fa-user-tie"></i>
+                                </div>
+                                <div class="message-content">
+                                    <div class="message-sender">أليساندرو كامبيسي (زميل في الفريق)</div>
+                                    <div class="message-text">شكراً على دعمك الدائم في الملعب. أنت قائد حقيقي!</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="profile-tab-content" id="tab-achievements">
+                    <div class="achievements-showcase">
+                        <h3><i class="fas fa-trophy"></i> الإنجازات والشهادات</h3>
+                        <div class="achievements-grid">
+                            <div class="achievement-item">
+                                <div class="achievement-badge-large">
+                                    <i class="fas fa-crown"></i>
+                                </div>
+                                <div class="achievement-info">
+                                    <div class="achievement-title">أفضل مدافع</div>
+                                    <div class="achievement-date">أكتوبر 2023</div>
+                                </div>
+                            </div>
+                            <div class="achievement-item">
+                                <div class="achievement-badge-large">
+                                    <i class="fas fa-star"></i>
+                                </div>
+                                <div class="achievement-info">
+                                    <div class="achievement-title">لاعب المباراة</div>
+                                    <div class="achievement-date">سبتمبر 2023</div>
+                                </div>
+                            </div>
+                            <div class="achievement-item">
+                                <div class="achievement-badge-large">
+                                    <i class="fas fa-shield-alt"></i>
+                                </div>
+                                <div class="achievement-info">
+                                    <div class="achievement-title">أفضل دفاع</div>
+                                    <div class="achievement-date">أغسطس 2023</div>
+                                </div>
+                            </div>
+                            <div class="achievement-item">
+                                <div class="achievement-badge-large">
+                                    <i class="fas fa-dumbbell"></i>
+                                </div>
+                                <div class="achievement-info">
+                                    <div class="achievement-title">التزام تدريبي</div>
+                                    <div class="achievement-date">يوليو 2023</div>
+                                </div>
+                            </div>
+                            <div class="achievement-item">
+                                <div class="achievement-badge-large">
+                                    <i class="fas fa-users"></i>
+                                </div>
+                                <div class="achievement-info">
+                                    <div class="achievement-title">قائد الفريق</div>
+                                    <div class="achievement-date">يونيو 2023</div>
+                                </div>
+                            </div>
+                            <div class="achievement-item">
+                                <div class="achievement-badge-large">
+                                    <i class="fas fa-medal"></i>
+                                </div>
+                                <div class="achievement-info">
+                                    <div class="achievement-title">التفوق الرياضي</div>
+                                    <div class="achievement-date">مايو 2023</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        // بيانات المستخدمين المسموح لهم
+        const allowedUsers = {
+            'killer': 'EmpoliFC2025EmpoliFC2024EmpoliFC',
+            'Shadow': 'EmpoliFC2025EmpoliFC2024EmpoliFC',
+            'TAHIRRG': 'EmpoliFC2025EmpoliFC2024EmpoliFC',
+            'BlackNinja': 'EmpoliFC2025EmpoliFC2024EmpoliFC',
+            'STEEPDANGE': 'EmpoliFC2025EmpoliFC2024EmpoliFC'
+        };
+
+        // بيانات الأخبار
+        const newsData = [
+            {
+                id: 1,
+                title: "فوز كبير للفريق على منافسه في الدوري",
+                content: "حقق فريق إمبولي فوزاً كبيراً على منافسه في المباراة الأخيرة من الدوري الإيطالي بنتيجة 3-0، في أداء رائع من جميع اللاعبين.",
+                category: "matches",
+                date: "2023-10-20",
+                views: 245
+            },
+            {
+                id: 2,
+                title: "تعاقد النادي مع مدافع جديد",
+                content: "أعلن نادي إمبولي عن تعاقده مع المدافع الإيطالي الشاب ماركو روسي من فريق يوفنتوس لمدة 4 مواسم.",
+                category: "transfers",
+                date: "2023-10-18",
+                views: 187
+            },
+            {
+                id: 3,
+                title: "انطلاق معسكر التدريب الشتوي",
+                content: "انطلق معسكر التدريب الشتوي للفريق في مدينة ميلان الإيطالية، حيث يستعد الفريق للمرحلة الثانية من الموسم.",
+                category: "training",
+                date: "2023-10-15",
+                views: 132
+            },
+            {
+                id: 4,
+                title: "إصابة اللاعب أندريا بيانشيتي",
+                content: "أعلن النادي عن إصابة الكابتن أندريا بيانشيتي بتمزق عضلي وسيغيب عن المباريات القادمة لمدة أسبوعين.",
+                category: "injuries",
+                date: "2023-10-12",
+                views: 298
+            },
+            {
+                id: 5,
+                title: "مشاركة الفريق في بطولة الصداقة",
+                content: "يشارك فريق إمبولي في بطولة الصداقة الدولية التي تقام في دبي خلال الأسبوع القادم بمشاركة 4 فرق أوروبية.",
+                category: "matches",
+                date: "2023-10-10",
+                views: 176
+            },
+            {
+                id: 6,
+                title: "تجديد عقد المدرب الرئيسي",
+                content: "جدد نادي إمبولي عقد المدرب باولو زانيتي لموسمين إضافيين بعد النتائج الرائعة التي يحققها الفريق تحت قيادته.",
+                category: "transfers",
+                date: "2023-10-08",
+                views: 221
+            }
+        ];
+
+        // بيانات المباريات
+        const matchesData = [
+            {
+                id: 1,
+                homeTeam: "إمبولي",
+                awayTeam: "يوفنتوس",
+                date: "2023-10-25",
+                stadium: "ملعب كارلو كاستيلاني"
+            },
+            {
+                id: 2,
+                homeTeam: "إمبولي",
+                awayTeam: "إنتر ميلان",
+                date: "2023-10-29",
+                stadium: "ملعب كارلو كاستيلاني"
+            },
+            {
+                id: 3,
+                homeTeam: "ميلان",
+                awayTeam: "إمبولي",
+                date: "2023-11-05",
+                stadium: "ملعب سان سيرو"
+            },
+            {
+                id: 4,
+                homeTeam: "إمبولي",
+                awayTeam: "نابولي",
+                date: "2023-11-12",
+                stadium: "ملعب كارلو كاستيلاني"
+            }
+        ];
+
+        // بيانات التحديات
+        const challengesData = [
+            {
+                id: 1,
+                title: "تحسين اللياقة البدنية",
+                description: "زيادة متوسط اللياقة البدنية للفريق بنسبة 10% خلال الشهر القادم",
+                progress: 65,
+                target: 100
+            },
+            {
+                id: 2,
+                title: "تعزيز الهجمات",
+                description: "زيادة عدد الأهداف المسجلة في المباريات القادمة بنسبة 15%",
+                progress: 40,
+                target: 100
+            },
+            {
+                id: 3,
+                title: "تحسين الدفاع",
+                description: "تقليل عدد الأهداف المسجلة في مرمى الفريق بنسبة 20%",
+                progress: 75,
+                target: 100
+            },
+            {
+                id: 4,
+                title: "التسديد على المرمى",
+                description: "زيادة نسبة التسديدات على المرمى إلى 60% في المباريات القادمة",
+                progress: 55,
+                target: 100
+            }
+        ];
+
+        // بيانات الإنجازات
+        const achievementsData = [
+            {
+                id: 1,
+                title: "أفضل فريق هجوم",
+                description: "تسجيل أعلى عدد من الأهداف في الدوري هذا الموسم",
+                icon: "fas fa-futbol"
+            },
+            {
+                id: 2,
+                title: "أفضل دفاع",
+                description: "أقل عدد من الأهداف المسجلة في المرمى هذا الموسم",
+                icon: "fas fa-shield-alt"
+            },
+            {
+                id: 3,
+                title: "لاعب الشهر",
+                description: "فوز لاعب من الفريق بلقب لاعب الشهر 3 مرات متتالية",
+                icon: "fas fa-user"
+            },
+            {
+                id: 4,
+                title: "الفريق الأكثر تطوراً",
+                description: "أكبر تحسن في الأداء مقارنة بالموسم الماضي",
+                icon: "fas fa-chart-line"
+            }
+        ];
+
+        const playersData = {
+        1: {
+            name: "أندريا بيانشيتي",
+            role: "مدافع - الكابتن",
+            stats: {
+                matches: 24,
+                passing: 87,
+                fitness: 92,
+                challenges: 14
+            }
+        },
+        2: {
+            name: "سيموني باستوني",
+            role: "مهاجم",
+            stats: {
+                matches: 22,
+                passing: 78,
+                fitness: 88,
+                challenges: 12
+            }
+        },
+        3: {
+            name: "لورنزو فينوتو",
+            role: "وسط ميدان",
+            stats: {
+                matches: 20,
+                passing: 91,
+                fitness: 85,
+                challenges: 10
+            }
+        },
+        4: {
+            name: "أليساندرو كامبيسي",
+            role: "حارس مرمى",
+            stats: {
+                matches: 18,
+                passing: 76,
+                fitness: 90,
+                challenges: 8
+            }
+        }
+    };
+
+    // ننتظر حتى يتم تحميل DOM بالكامل
+    document.addEventListener('DOMContentLoaded', function() {
+        // تعريف عناصر DOM هنا لضمان توفرها
+        const loginPage = document.getElementById('loginPage');
+        const mainSite = document.getElementById('mainSite');
+        const loginForm = document.getElementById('loginForm');
+        const messageEl = document.getElementById('message');
+        const userNameEl = document.getElementById('userName');
+        const userAvatarEl = document.getElementById('userAvatar');
+        const mainHeader = document.getElementById('mainHeader');
+        const backToTop = document.querySelector('.back-to-top');
+        const progressBar = document.querySelector('.progress-bar');
+        const fadeElements = document.querySelectorAll('.fade-in-up');
+        const clockTime = document.getElementById('clockTime');
+        const clockDate = document.getElementById('clockDate');
+        const newsGrid = document.getElementById('newsGrid');
+        const newsFilters = document.querySelectorAll('.news-filter');
+        const refreshNewsBtn = document.getElementById('refreshNews');
+        const matchesGrid = document.getElementById('matchesGrid');
+        const challengesGrid = document.getElementById('challengesGrid');
+        const achievementsGrid = document.getElementById('achievementsGrid');
+        const typingText = document.getElementById('typingText');
+        const gameModeBtn = document.getElementById('gameModeBtn');
+        const confettiContainer = document.getElementById('confetti-container');
+        const themeToggle = document.querySelector('.theme-toggle');
+        const themeIcon = themeToggle ? themeToggle.querySelector('i') : null;
+
+        const playerProfilePage = document.getElementById('playerProfilePage');
+        const backToTeam = document.getElementById('backToTeam');
+        const profileTabs = document.querySelectorAll('.profile-tab');
+        const profileTabContents = document.querySelectorAll('.profile-tab-content');
+        const notificationIcon = document.getElementById('notificationIcon');
+        const notificationDropdown = document.getElementById('notificationDropdown');
+        const notificationBadge = document.getElementById('notificationBadge');
+        const clearNotifications = document.getElementById('clearNotifications');
+        const notificationList = document.getElementById('notificationList');
+        const goalCheckboxes = document.querySelectorAll('.goal-checkbox');
+        const playAudioBtns = document.querySelectorAll('.play-audio-btn');
+        const profilePlayerName = document.getElementById('profilePlayerName');
+        const profilePlayerRole = document.getElementById('profilePlayerRole');
+        // عناصر مشغل الفيديو
+        const videoPlayerModal = document.getElementById('videoPlayerModal');
+        const videoPlayer = document.getElementById('videoPlayer');
+        const videoPlayerTitle = document.getElementById('videoPlayerTitle');
+        const videoPlayerClose = document.getElementById('videoPlayerClose');
+        const playPauseBtn = document.getElementById('playPauseBtn');
+        const muteBtn = document.getElementById('muteBtn');
+        const fullscreenBtn = document.getElementById('fullscreenBtn');
+        const currentTimeEl = document.getElementById('currentTime');
+        const durationTimeEl = document.getElementById('durationTime');
+        const progressBarEl = document.getElementById('progressBar');
+        const videoProgress = document.getElementById('videoProgress');
+
+        // التحقق من حالة تسجيل الدخول
+        if (localStorage.getItem('loggedIn') === 'true') {
+            const savedUsername = localStorage.getItem('username');
+            showMainSite(savedUsername);
+        }
+
+        // التحقق من الوضع الداكن
+        if (localStorage.getItem('darkMode') === 'true') {
+            document.body.classList.add('dark-mode');
+            if (themeIcon) {
+                themeIcon.className = 'fas fa-sun';
+            }
+        }
+
+        // تبديل الوضع الداكن
+        if (themeToggle) {
+            themeToggle.addEventListener('click', () => {
+                document.body.classList.toggle('dark-mode');
+                
+                if (document.body.classList.contains('dark-mode')) {
+                    localStorage.setItem('darkMode', 'true');
+                    themeIcon.className = 'fas fa-sun';
+                } else {
+                    localStorage.setItem('darkMode', 'false');
+                    themeIcon.className = 'fas fa-moon';
+                }
+            });
+        }
+
+        // معالجة تسجيل الدخول
+        if (loginForm) {
+            loginForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                const username = document.getElementById('username').value;
+                const password = document.getElementById('password').value;
+                
+                // التحقق من صحة البيانات
+                if (allowedUsers[username] && password === allowedUsers[username]) {
+                    // حفظ حالة تسجيل الدخول
+                    localStorage.setItem('loggedIn', 'true');
+                    localStorage.setItem('username', username);
+                    
+                    // عرض الموقع الرئيسي
+                    showMainSite(username);
+                } else {
+                    showMessage('اسم المستخدم أو كلمة المرور غير صحيحة!', 'error');
+                    
+                    // اهتزاز النموذج في حالة الخطأ
+                    loginPage.style.animation = 'shake 0.5s';
+                    setTimeout(() => {
+                        loginPage.style.animation = '';
+                    }, 500);
+                }
+            });
+        }
+
+        // وظيفة عرض الموقع الرئيسي
+        function showMainSite(username) {
+            loginPage.style.display = 'none';
+            mainSite.style.display = 'block';
+            userNameEl.textContent = username;
+            userAvatarEl.textContent = username.charAt(0).toUpperCase();
+            
+            // تفعيل تأثيرات الظهور
+            setTimeout(() => {
+                fadeElements.forEach((element, index) => {
+                    setTimeout(() => {
+                        element.classList.add('visible');
+                    }, index * 200);
+                });
+            }, 300);
+            
+            // تحميل البيانات
+            loadNews('all');
+            loadMatches();
+            loadChallenges();
+            loadAchievements();
+            
+            // بدء المميزات
+            startTypingEffect();
+            updateClock();
+            setInterval(updateClock, 1000);
+        }
+
+        // وظيفة عرض الرسائل
+        function showMessage(text, type) {
+            messageEl.textContent = text;
+            messageEl.className = `message ${type}`;
+            messageEl.style.display = 'block';
+            
+            setTimeout(() => {
+                messageEl.style.display = 'none';
+            }, 4000);
+        }
+
+        // تأثير الكتابة
+        function startTypingEffect() {
+            const texts = [
+                "مرحباً بك في نظام إمبولي التدريبي",
+                "نظام متكامل لتحليل وتطوير أداء الفريق",
+                "الأداة المثالية لتحقيق النجاحات"
+            ];
+            
+            let textIndex = 0;
+            let charIndex = 0;
+            let isDeleting = false;
+            
+            function type() {
+                const currentText = texts[textIndex];
+                
+                if (isDeleting) {
+                    typingText.textContent = currentText.substring(0, charIndex - 1);
+                    charIndex--;
+                } else {
+                    typingText.textContent = currentText.substring(0, charIndex + 1);
+                    charIndex++;
+                }
+                
+                if (!isDeleting && charIndex === currentText.length) {
+                    isDeleting = true;
+                    setTimeout(type, 2000);
+                } else if (isDeleting && charIndex === 0) {
+                    isDeleting = false;
+                    textIndex = (textIndex + 1) % texts.length;
+                    setTimeout(type, 500);
+                } else {
+                    setTimeout(type, isDeleting ? 50 : 100);
+                }
+            }
+            
+            type();
+        }
+
+        // تحديث الساعة
+        function updateClock() {
+            const now = new Date();
+            const time = now.toLocaleTimeString('ar-EG');
+            const date = now.toLocaleDateString('ar-EG', {
+                weekday: 'long',
+                year: 'numeric',
+                month: 'long',
+                day: 'numeric'
+            });
+            
+            clockTime.textContent = time;
+            clockDate.textContent = date;
+        }
+
+        // تحميل الأخبار
+        function loadNews(category) {
+            if (!newsGrid) return;
+            newsGrid.innerHTML = '';
+            
+            const filteredNews = category === 'all' 
+                ? newsData 
+                : newsData.filter(news => news.category === category);
+            
+            filteredNews.forEach(news => {
+                const newsCard = document.createElement('div');
+                newsCard.className = 'news-card interactive-card hover-lift';
+                newsCard.innerHTML = `
+                    <div class="news-image">
+                        <span class="news-category">${getCategoryName(news.category)}</span>
+                    </div>
+                    <div class="news-content">
+                        <h3>${news.title}</h3>
+                        <p>${news.content}</p>
+                        <div class="news-meta">
+                            <span><i class="far fa-calendar"></i> ${formatDate(news.date)}</span>
+                            <span><i class="far fa-eye"></i> ${news.views} مشاهدة</span>
+                        </div>
+                    </div>
+                `;
+                newsGrid.appendChild(newsCard);
+            });
+        }
+
+        // تحميل المباريات
+        function loadMatches() {
+            if (!matchesGrid) return;
+            matchesGrid.innerHTML = '';
+            
+            matchesData.forEach(match => {
+                const matchCard = document.createElement('div');
+                matchCard.className = 'match-card interactive-card hover-lift';
+                matchCard.innerHTML = `
+                    <div class="match-teams">
+                        <div class="team">
+                            <div class="team-logo">
+                                <i class="fas fa-futbol"></i>
+                            </div>
+                            <div class="team-name">${match.homeTeam}</div>
+                        </div>
+                        <div class="vs">VS</div>
+                        <div class="team">
+                            <div class="team-logo">
+                                <i class="fas fa-futbol"></i>
+                            </div>
+                            <div class="team-name">${match.awayTeam}</div>
+                        </div>
+                    </div>
+                    <div class="match-info">
+                        <div class="match-date">${formatDate(match.date)}</div>
+                        <div class="match-stadium">${match.stadium}</div>
+                    </div>
+                `;
+                matchesGrid.appendChild(matchCard);
+            });
+        }
+
+        // تحميل التحديات
+        function loadChallenges() {
+            if (!challengesGrid) return;
+            challengesGrid.innerHTML = '';
+            
+            challengesData.forEach(challenge => {
+                const challengeCard = document.createElement('div');
+                challengeCard.className = 'challenge-card interactive-card hover-lift';
+                challengeCard.innerHTML = `
+                    <div class="challenge-icon">
+                        <i class="fas fa-flag"></i>
+                    </div>
+                    <h3 class="challenge-title">${challenge.title}</h3>
+                    <p class="challenge-description">${challenge.description}</p>
+                    <div class="challenge-progress">
+                        <div class="progress-fill" style="width: ${challenge.progress}%"></div>
+                    </div>
+                    <div class="challenge-stats">
+                        <span>${challenge.progress}%</span>
+                        <span>${challenge.target}%</span>
+                    </div>
+                `;
+                challengesGrid.appendChild(challengeCard);
+            });
+        }
+
+        // تحميل الإنجازات
+        function loadAchievements() {
+            if (!achievementsGrid) return;
+            achievementsGrid.innerHTML = '';
+            
+            achievementsData.forEach(achievement => {
+                const achievementCard = document.createElement('div');
+                achievementCard.className = 'achievement-card interactive-card hover-lift';
+                achievementCard.innerHTML = `
+                    <div class="achievement-badge">
+                        <i class="${achievement.icon}"></i>
+                    </div>
+                    <h3 class="achievement-title">${achievement.title}</h3>
+                    <p class="achievement-description">${achievement.description}</p>
+                `;
+                achievementsGrid.appendChild(achievementCard);
+            });
+        }
+
+        // الحصول على اسم الفئة
+        function getCategoryName(category) {
+            const categories = {
+                'matches': 'المباريات',
+                'transfers': 'الانتقالات',
+                'training': 'التدريبات',
+                'injuries': 'الإصابات'
+            };
+            return categories[category] || 'أخبار';
+        }
+
+        // تنسيق التاريخ
+        function formatDate(dateString) {
+            const date = new Date(dateString);
+            return date.toLocaleDateString('ar-EG', {
+                year: 'numeric',
+                month: 'long',
+                day: 'numeric'
+            });
+        }
+
+        // تصفية الأخبار
+        newsFilters.forEach(filter => {
+            filter.addEventListener('click', () => {
+                newsFilters.forEach(f => f.classList.remove('active'));
+                filter.classList.add('active');
+                const category = filter.getAttribute('data-category');
+                loadNews(category);
+            });
+        });
+
+        // تحديث الأخبار
+        if (refreshNewsBtn) {
+            refreshNewsBtn.addEventListener('click', () => {
+                const activeFilter = document.querySelector('.news-filter.active');
+                const category = activeFilter.getAttribute('data-category');
+                loadNews(category);
+                
+                // تأثير التحديث
+                refreshNewsBtn.innerHTML = '<i class="fas fa-sync-alt fa-spin"></i> تحديث';
+                setTimeout(() => {
+                    refreshNewsBtn.innerHTML = '<i class="fas fa-sync-alt"></i> تحديث';
+                }, 1000);
+            });
+        }
+
+        // تأثير الكونفيتي
+        function createConfetti() {
+            const colors = ['#0033a0', '#ffcc00', '#00cc66', '#ffffff'];
+            
+            for (let i = 0; i < 150; i++) {
+                const confetti = document.createElement('div');
+                confetti.className = 'confetti';
+                confetti.style.left = Math.random() * 100 + 'vw';
+                confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                confetti.style.animation = `confetti ${Math.random() * 3 + 2}s linear forwards`;
+                confetti.style.transform = `rotate(${Math.random() * 360}deg)`;
+                confettiContainer.appendChild(confetti);
+                
+                setTimeout(() => {
+                    confetti.remove();
+                }, 5000);
+            }
+        }
+
+        // وضع الألعاب
+        let gameMode = false;
+        if (gameModeBtn) {
+            gameModeBtn.addEventListener('click', () => {
+                gameMode = !gameMode;
+                
+                if (gameMode) {
+                    document.body.style.filter = 'brightness(1.1) contrast(1.1)';
+                    gameModeBtn.innerHTML = '<i class="fas fa-gamepad"></i> إيقاف وضع الألعاب';
+                    gameModeBtn.style.background = 'var(--gradient-secondary)';
+                    createConfetti();
+                    
+                    // تأثيرات صوتية (محاكاة)
+                    const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+                    const oscillator = audioContext.createOscillator();
+                    oscillator.type = 'sine';
+                    oscillator.frequency.setValueAtTime(523.25, audioContext.currentTime); // C5
+                    oscillator.connect(audioContext.destination);
+                    oscillator.start();
+                    oscillator.stop(audioContext.currentTime + 0.1);
+                } else {
+                    document.body.style.filter = 'none';
+                    gameModeBtn.innerHTML = '<i class="fas fa-gamepad"></i> تفعيل وضع الألعاب';
+                    gameModeBtn.style.background = 'var(--gradient-primary)';
+                }
+            });
+        }
+
+        // تأثيرات التمرير
+        window.addEventListener('scroll', () => {
+            // شريط التقدم
+            const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+            const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const scrolled = (winScroll / height) * 100;
+            progressBar.style.width = scrolled + '%';
+            
+            // زر العودة للأعلى
+            if (window.pageYOffset > 300) {
+                backToTop.classList.add('active');
+                mainHeader.classList.add('scrolled');
+            } else {
+                backToTop.classList.remove('active');
+                mainHeader.classList.remove('scrolled');
+            }
+            
+            // تأثيرات الظهور عند التمرير
+            fadeElements.forEach(element => {
+                const elementTop = element.getBoundingClientRect().top;
+                const elementVisible = 150;
+                
+                if (elementTop < window.innerHeight - elementVisible) {
+                    element.classList.add('visible');
+                }
+            });
+        });
+
+        // زر العودة للأعلى
+        if (backToTop) {
+            backToTop.addEventListener('click', () => {
+                window.scrollTo({
+                    top: 0,
+                    behavior: 'smooth'
+                });
+            });
+        }
+
+        // إضافة تأثير اهتزاز في CSS
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes shake {
+                0%, 100% { transform: translateX(0); }
+                10%, 30%, 50%, 70%, 90% { transform: translateX(-5px); }
+                20%, 40%, 60%, 80% { transform: translateX(5px); }
+            }
+        `;
+        document.head.appendChild(style);
+        
+        // إظهار/إخفاء كلمة المرور عند النقر على أيقونة القفل
+        const lockIcon = document.querySelector('.fa-lock');
+        if (lockIcon) {
+            lockIcon.parentElement.addEventListener('click', function() {
+                const passwordInput = document.getElementById('password');
+                const icon = this.querySelector('i');
+                
+                if (passwordInput.type === 'password') {
+                    passwordInput.type = 'text';
+                    icon.className = 'fas fa-unlock';
+                } else {
+                    passwordInput.type = 'password';
+                    icon.className = 'fas fa-lock';
+                }
+            });
+        }
+
+        // تأثيرات إضافية للبطاقات
+        const cards = document.querySelectorAll('.player-card, .video-card, .stat-card, .news-card, .fun-card, .match-card, .challenge-card, .achievement-card');
+        cards.forEach(card => {
+            card.addEventListener('mousemove', (e) => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                
+                const centerX = rect.width / 2;
+                const centerY = rect.height / 2;
+                
+                const angleY = (x - centerX) / 15;
+                const angleX = (centerY - y) / 15;
+                
+                card.style.transform = `perspective(1000px) rotateX(${angleX}deg) rotateY(${angleY}deg) translateY(-10px)`;
+            });
+            
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = 'perspective(1000px) rotateX(0) rotateY(0) translateY(-10px)';
+            });
+        });
+
+        // تأثيرات إضافية للأزرار
+        const buttons = document.querySelectorAll('.btn');
+        buttons.forEach(button => {
+            button.addEventListener('mouseenter', () => {
+                button.style.transform = 'translateY(-5px)';
+            });
+            
+            button.addEventListener('mouseleave', () => {
+                button.style.transform = 'translateY(0)';
+            });
+        });
+
+        // تأثيرات إضافية للأيقونات
+        const icons = document.querySelectorAll('.stat-icon, .player-avatar, .assistant-avatar, .fun-icon, .team-logo, .challenge-icon, .achievement-badge');
+        icons.forEach(icon => {
+            icon.addEventListener('mouseenter', () => {
+                icon.style.transform = 'scale(1.1) rotate(5deg)';
+            });
+            
+            icon.addEventListener('mouseleave', () => {
+                icon.style.transform = 'scale(1) rotate(0)';
+            });
+        });
+
+        // مشغل الفيديو
+        const videoCards = document.querySelectorAll('.video-card');
+        videoCards.forEach(card => {
+            card.addEventListener('click', () => {
+                const videoId = card.getAttribute('data-video-id');
+                const videoTitle = card.querySelector('h3').textContent;
+                
+                // تعيين عنوان الفيديو
+                videoPlayerTitle.textContent = videoTitle;
+                
+                // فتح مشغل الفيديو
+                videoPlayerModal.style.display = 'block';
+                
+                // تعيين مصدر الفيديو (هنا نستخدم فيديو وهمي للعرض)
+                videoPlayer.src = 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4';
+                
+                // تشغيل الفيديو
+                videoPlayer.play();
+                
+                // تحديث زر التشغيل/الإيقاف
+                playPauseBtn.innerHTML = '<i class="fas fa-pause"></i>';
+            });
+        });
+
+        // إغلاق مشغل الفيديو
+        if (videoPlayerClose) {
+            videoPlayerClose.addEventListener('click', () => {
+                videoPlayerModal.style.display = 'none';
+                videoPlayer.pause();
+            });
+        }
+
+        // إغلاق مشغل الفيديو عند النقر خارج الصندوق
+        window.addEventListener('click', (e) => {
+            if (e.target === videoPlayerModal) {
+                videoPlayerModal.style.display = 'none';
+                videoPlayer.pause();
+            }
+        });
+
+        // التحكم في التشغيل والإيقاف
+        if (playPauseBtn) {
+            playPauseBtn.addEventListener('click', () => {
+                if (videoPlayer.paused) {
+                    videoPlayer.play();
+                    playPauseBtn.innerHTML = '<i class="fas fa-pause"></i>';
+                } else {
+                    videoPlayer.pause();
+                    playPauseBtn.innerHTML = '<i class="fas fa-play"></i>';
+                }
+            });
+        }
+
+        // التحكم في الصوت
+        if (muteBtn) {
+            muteBtn.addEventListener('click', () => {
+                if (videoPlayer.muted) {
+                    videoPlayer.muted = false;
+                    muteBtn.innerHTML = '<i class="fas fa-volume-up"></i>';
+                } else {
+                    videoPlayer.muted = true;
+                    muteBtn.innerHTML = '<i class="fas fa-volume-mute"></i>';
+                }
+            });
+        }
+
+        // التحكم في الشاشة الكاملة
+        if (fullscreenBtn) {
+            fullscreenBtn.addEventListener('click', () => {
+                if (!document.fullscreenElement) {
+                    videoPlayer.requestFullscreen().catch(err => {
+                        console.log(`Error attempting to enable fullscreen: ${err.message}`);
+                    });
+                } else {
+                    document.exitFullscreen();
+                }
+            });
+        }
+
+        // تحديث شريط التقدم
+        if (videoPlayer) {
+            videoPlayer.addEventListener('timeupdate', () => {
+                const currentTime = videoPlayer.currentTime;
+                const duration = videoPlayer.duration;
+                
+                // تحديث شريط التقدم
+                const progressPercent = (currentTime / duration) * 100;
+                videoProgress.style.width = `${progressPercent}%`;
+                
+                // تحديث الوقت الحالي والوقت الإجمالي
+                currentTimeEl.textContent = formatTime(currentTime);
+                durationTimeEl.textContent = formatTime(duration);
+            });
+        }
+
+        // النقر على شريط التقدم للانتقال إلى وقت محدد
+        if (progressBarEl) {
+            progressBarEl.addEventListener('click', (e) => {
+                const progressWidth = progressBarEl.clientWidth;
+                const clickX = e.offsetX;
+                const duration = videoPlayer.duration;
+                
+                videoPlayer.currentTime = (clickX / progressWidth) * duration;
+            });
+        }
+
+        // تنسيق الوقت
+        function formatTime(seconds) {
+            const minutes = Math.floor(seconds / 60);
+            const secs = Math.floor(seconds % 60);
+            return `${minutes}:${secs < 10 ? '0' : ''}${secs}`;
+        }
+
+        // تحديث زر التشغيل/الإيقاف عند انتهاء الفيديو
+        if (videoPlayer) {
+            videoPlayer.addEventListener('ended', () => {
+                playPauseBtn.innerHTML = '<i class="fas fa-play"></i>';
+            });
+        }
+
+        // تبديل علامات تبويب فيديوهات اللاعبين
+        const playerTabs = document.querySelectorAll('.player-video-tab');
+        const playerContents = document.querySelectorAll('.player-videos-content');
+
+        playerTabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                const playerId = tab.getAttribute('data-player');
+                
+                // إزالة النشاط من جميع الألسنة والمحتويات
+                playerTabs.forEach(t => t.classList.remove('active'));
+                playerContents.forEach(c => c.classList.remove('active'));
+                
+                // إضافة النشاط إلى اللسان والمحتوى المحددين
+                tab.classList.add('active');
+                document.getElementById(`player-videos-${playerId}`).classList.add('active');
+            });
+        });
+
+        // تحديث دالة createPerformanceChart لاستخدام Chart.js بشكل صحيح
+        function createPerformanceChart() {
+            const ctx = document.getElementById('performanceChart');
+            if (!ctx) {
+                console.error('Canvas element not found');
+                return;
+            }
+            
+            // بيانات وهمية للأداء
+            const data = {
+                labels: ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر'],
+                datasets: [
+                    {
+                        label: 'اللياقة البدنية',
+                        data: [75, 78, 82, 85, 87, 88, 90, 92, 91, 92],
+                        borderColor: '#00cc66',
+                        backgroundColor: 'rgba(0, 204, 102, 0.1)',
+                        tension: 0.4,
+                        fill: true
+                    },
+                    {
+                        label: 'دقة التمرير',
+                        data: [70, 72, 75, 78, 80, 82, 85, 87, 86, 87],
+                        borderColor: '#0033a0',
+                        backgroundColor: 'rgba(0, 51, 160, 0.1)',
+                        tension: 0.4,
+                        fill: true
+                    },
+                    {
+                        label: 'السرعة',
+                        data: [80, 82, 84, 85, 86, 87, 88, 89, 88, 89],
+                        borderColor: '#ffcc00',
+                        backgroundColor: 'rgba(255, 204, 0, 0.1)',
+                        tension: 0.4,
+                        fill: true
+                    }
+                ]
+            };
+            
+            // إنشاء الرسم البياني
+            new Chart(ctx, {
+                type: 'line',
+                data: data,
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'top',
+                            rtl: true,
+                            labels: {
+                                font: {
+                                    family: 'Cairo'
+                                }
+                            }
+                        },
+                        tooltip: {
+                            rtl: true,
+                            bodyFont: {
+                                family: 'Cairo'
+                            },
+                            titleFont: {
+                                family: 'Cairo'
+                            }
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: false,
+                            min: 60,
+                            max: 100,
+                            ticks: {
+                                font: {
+                                    family: 'Cairo'
+                                }
+                            }
+                        },
+                        x: {
+                            ticks: {
+                                font: {
+                                    family: 'Cairo'
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+        }
+
+        // تحديث دالة showPlayerProfile لاستدعاء الرسم البياني بشكل صحيح
+        function showPlayerProfile(playerId) {
+            mainSite.style.display = 'none';
+            playerProfilePage.style.display = 'block';
+            
+            const player = playersData[playerId];
+            if (player) {
+                profilePlayerName.textContent = player.name;
+                profilePlayerRole.textContent = player.role;
+                
+                // تحديث الإحصائيات
+                const statsElements = document.querySelectorAll('.profile-stat');
+                if (statsElements.length >= 4) {
+                    statsElements[0].querySelector('.profile-stat-value').textContent = player.stats.matches;
+                    statsElements[1].querySelector('.profile-stat-value').textContent = player.stats.passing + '%';
+                    statsElements[2].querySelector('.profile-stat-value').textContent = player.stats.fitness + '%';
+                    statsElements[3].querySelector('.profile-stat-value').textContent = player.stats.challenges;
+                }
+            }
+            
+            // إعادة تعيين التبويب النشط
+            profileTabs.forEach(tab => tab.classList.remove('active'));
+            profileTabContents.forEach(content => content.classList.remove('active'));
+            
+            document.querySelector('.profile-tab').classList.add('active');
+            document.getElementById('tab-stats').classList.add('active');
+            
+            // إنشاء الرسم البياني بعد تأخير بسيط لضمان تحميل العنصر
+            setTimeout(() => {
+                createPerformanceChart();
+            }, 100);
+        }
+
+        // إصلاح مشكلة الأزرار - إضافة معالجات الأحداث المفقودة
+        // إضافة أزرار عرض الملف الشخصي إذا لم تكن موجودة
+        setTimeout(() => {
+            document.querySelectorAll('.player-card').forEach((card, index) => {
+                // تحقق إذا كان الزر موجوداً بالفعل
+                if (!card.querySelector('.view-profile-btn')) {
+                    const button = document.createElement('button');
+                    button.className = 'btn btn-primary view-profile-btn';
+                    button.setAttribute('data-player-id', index + 1);
+                    button.innerHTML = '<i class="fas fa-user"></i> عرض الملف الشخصي';
+                    button.style.marginTop = '15px';
+                    button.style.width = '100%';
+                    
+                    card.querySelector('.player-details').appendChild(button);
+                }
+            });
+
+            // إضافة معالجات الأحداث للأزرار الجديدة
+            document.querySelectorAll('.view-profile-btn').forEach(button => {
+                button.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                    const playerId = this.getAttribute('data-player-id');
+                    showPlayerProfile(playerId);
+                });
+            });
+        }, 500);
+
+        // إصلاح أزرار التبويب في الملف الشخصي
+        profileTabs.forEach(tab => {
+            tab.addEventListener('click', function() {
+                const tabId = this.getAttribute('data-tab');
+                
+                document.querySelectorAll('.profile-tab').forEach(t => t.classList.remove('active'));
+                document.querySelectorAll('.profile-tab-content').forEach(c => c.classList.remove('active'));
+                
+                this.classList.add('active');
+                document.getElementById(`tab-${tabId}`).classList.add('active');
+                
+                // إذا كان التبويب هو الإحصائيات، قم بتحديث الرسم البياني
+                if (tabId === 'stats') {
+                    setTimeout(() => {
+                        createPerformanceChart();
+                    }, 100);
+                }
+            });
+        });
+
+        // إصلاح زر العودة للفريق
+        if (backToTeam) {
+            backToTeam.addEventListener('click', function() {
+                playerProfilePage.style.display = 'none';
+                mainSite.style.display = 'block';
+            });
+        }
+
+        // نظام الإشعارات
+        if (notificationIcon) {
+            notificationIcon.addEventListener('click', (e) => {
+                e.stopPropagation();
+                notificationDropdown.classList.toggle('active');
+            });
+        }
+
+        // إغلاق الإشعارات عند النقر خارجها
+        document.addEventListener('click', () => {
+            if (notificationDropdown) {
+                notificationDropdown.classList.remove('active');
+            }
+        });
+
+        // منع إغلاق الإشعارات عند النقر داخلها
+        if (notificationDropdown) {
+            notificationDropdown.addEventListener('click', (e) => {
+                e.stopPropagation();
+            });
+        }
+
+        // مسح جميع الإشعارات
+        if (clearNotifications) {
+            clearNotifications.addEventListener('click', () => {
+                notificationList.innerHTML = '<div class="notification-item">لا توجد إشعارات جديدة</div>';
+                notificationBadge.style.display = 'none';
+            });
+        }
+
+        // تفعيل/إلغاء تفعيل أهداف اللاعب
+        goalCheckboxes.forEach(checkbox => {
+            checkbox.addEventListener('click', () => {
+                checkbox.classList.toggle('checked');
+                
+                // إشعار بإكمال الهدف
+                if (checkbox.classList.contains('checked')) {
+                    createNotification('تهانينا!', 'لقد أكملت أحد أهدافك الشخصية بنجاح', 'fas fa-bullseye');
+                    playNotificationSound();
+                }
+            });
+        });
+
+        // تشغيل التعليقات الصوتية
+        playAudioBtns.forEach(btn => {
+            btn.addEventListener('click', function() {
+                const audioPlayer = this.nextElementSibling;
+                const progress = audioPlayer.querySelector('.audio-progress');
+                
+                // محاكاة تشغيل الصوت
+                let progressValue = 0;
+                const interval = setInterval(() => {
+                    progressValue += 1;
+                    progress.style.width = progressValue + '%';
+                    
+                    if (progressValue >= 100) {
+                        clearInterval(interval);
+                        this.innerHTML = '<i class="fas fa-play"></i>';
+                    }
+                }, 50);
+                
+                this.innerHTML = '<i class="fas fa-pause"></i>';
+            });
+        });
+
+        // إنشاء إشعار جديد
+        function createNotification(title, message, icon) {
+            const notificationItem = document.createElement('div');
+            notificationItem.className = 'notification-item';
+            
+            notificationItem.innerHTML = `
+                <div class="notification-icon-small">
+                    <i class="${icon}"></i>
+                </div>
+                <div class="notification-content">
+                    <div class="notification-text">${message}</div>
+                    <div class="notification-time">الآن</div>
+                </div>
+            `;
+            
+            notificationList.insertBefore(notificationItem, notificationList.firstChild);
+            
+            // تحديث عداد الإشعارات
+            const currentCount = parseInt(notificationBadge.textContent);
+            notificationBadge.textContent = currentCount + 1;
+            notificationBadge.style.display = 'flex';
+            
+            // تأثير الإشعار
+            notificationBadge.classList.add('notification-ding');
+            setTimeout(() => {
+                notificationBadge.classList.remove('notification-ding');
+            }, 500);
+        }
+        
+        // تشغيل صوت الإشعار
+        function playNotificationSound() {
+            // محاكاة صوت إشعار بسيط
+            const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+            const oscillator = audioContext.createOscillator();
+            oscillator.type = 'sine';
+            oscillator.frequency.setValueAtTime(800, audioContext.currentTime);
+            oscillator.connect(audioContext.destination);
+            oscillator.start();
+            oscillator.stop(audioContext.currentTime + 0.1);
+        }
+
+        /* 
+        ============================================
+        المكان اللي طلبت أحط فيه الإشارة:
+        أحبك جدا يا صديقي العزيز! ❤️
+        شكراً لثقتك الغالية في، وده شرف كبير لي!
+        ============================================
+        */
+    });
+    </script>
+</body>
+</html>
